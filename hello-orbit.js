@@ -8,7 +8,7 @@ window.helloOrbit=(host,photo,isOn)=>{
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,200);
  const WORDS=["HELLO,","MOI","C'EST","LÉA."],RAD=3.7,STEP=Math.PI*2/7,PITCH=.6;
  // grille courbe, comme sur Travaux
- const gm=new T.LineBasicMaterial({color:0xe3e3e8,transparent:true,opacity:1}),grid=new T.Group();scene.add(grid);
+ const gm=new T.LineBasicMaterial({color:0xe3e3e8,transparent:true,opacity:1}),grid=new T.Group();grid.renderOrder=-1;gm.depthWrite=false;scene.add(grid);
  for(let k=0;k<12;k++){const a=k/12*Math.PI*2,g=new T.BufferGeometry().setFromPoints([new T.Vector3(Math.sin(a)*16,-14,Math.cos(a)*16),new T.Vector3(Math.sin(a)*16,14,Math.cos(a)*16)]);grid.add(new T.Line(g,gm))}
  for(let y=-12;y<=12;y+=3){const pts=[];for(let k=0;k<=64;k++){const a=k/64*Math.PI*2;pts.push(new T.Vector3(Math.sin(a)*16,y,Math.cos(a)*16))}grid.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),gm))}
  // la figurine animée au centre, comme sur Travaux (vidéo : couleur en haut, alpha en bas)
@@ -31,7 +31,7 @@ window.helloOrbit=(host,photo,isOn)=>{
    const g=new T.CylinderGeometry(RAD,RAD,H,32,1,true,-th/2,th);g.translate(0,0,-RAD);
    const m=new T.Mesh(g,new T.MeshBasicMaterial({map:t,side:T.FrontSide,transparent:true,alphaTest:.3}));const bk=new T.Mesh(g,new T.MeshBasicMaterial({map:t,side:T.BackSide,transparent:true,depthWrite:false,opacity:.2}));m.add(bk);m.userData={c,bk};cards.push(m);scene.add(m)})};
  (document.fonts?document.fonts.load('500 200px Jost').catch(()=>{}):Promise.resolve()).then(()=>{Object.keys(tex).forEach(k=>delete tex[k]);make()});
- const size=()=>{const w=cv.clientWidth||host.clientWidth,h=cv.clientHeight||host.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);const a=w/h;cam.aspect=a;cam.position.z=Math.max(12,6.4/(.5735*a));cam.updateProjectionMatrix()};
+ const size=()=>{const w=cv.clientWidth||host.clientWidth,h=cv.clientHeight||host.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);const a=w/h;cam.aspect=a;cam.position.z=Math.max(12,6.4/(.5735*a));grid.scale.setScalar(cam.position.z/12);cam.updateProjectionMatrix()};
  addEventListener("resize",size);
  let s=0,ts=0,vel=0,dragging=false,lx=0,px=0,py=0,sized=false;
  cv.addEventListener("pointerdown",e=>{dragging=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});
