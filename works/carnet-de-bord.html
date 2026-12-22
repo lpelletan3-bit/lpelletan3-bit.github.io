@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet de bord de Léa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat+Brush&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Kalam:wght@400;700&family=Nunito:wght@500;700;800&family=Special+Elite&display=swap">
+<style>
+  [hidden]{display:none!important}
+  /* Layout: top-down view of a wooden desk; an open violet ring-binder planner turns its pages. Inside, each page is a scrapbook collage: editorial serif titles, taped labels, highlighter, handwritten margin notes and doodles. Single deliberate look. */
+  :root {
+    color-scheme: light;
+    --wood: #8a5a3b;
+    --wood-dark: #6d4329;
+    --wood-light: #a06d4a;
+    --leather: #4a3a72;
+    --leather-dark: #352a55;
+    --paper: #fbf9f4;
+    --paper-alt: #f4f0e8;
+    --rule: #e3dceb;
+    --ink: #1f1a2e;
+    --ink-soft: #4c4560;
+    --violet: #5b4b8a;
+    --violet-deep: #33295a;
+    --violet-soft: #e9e3f5;
+    --rose: #d48a95;
+    --rose-deep: #a03d50;
+    --rose-soft: #fbe9ec;
+    --marker: rgba(236, 135, 160, 0.55);
+    --marker-violet: rgba(160, 140, 220, 0.45);
+    --tape: rgba(244, 236, 214, 0.78);
+    --metal-1: #f4f4f6;
+    --metal-2: #a9adb8;
+    --metal-3: #6e7380;
+    --note-yellow: #f7e17c;
+    --note-pink: #f6c6cf;
+    --note-ink: #4a3b2a;
+    --font-display: "Instrument Serif", "Didot", "Bodoni 72", Georgia, serif;
+    --font-title: "Caveat Brush", "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    --flip: 1.15s;
+    --ease-flip: cubic-bezier(.62,.02,.32,1);
+    --font-label: "Archivo Black", "Arial Black", "Helvetica Neue", sans-serif;
+    --font-type: "Special Elite", "Courier New", monospace;
+    --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    --font-note: "Kalam", "Segoe Print", cursive;
+    --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background-color: #d8b48b;
+    background-image:
+      radial-gradient(ellipse at 50% 30%, rgba(255, 244, 225, 0.35), rgba(255, 244, 225, 0) 60%),
+      radial-gradient(ellipse at 50% 120%, rgba(70, 40, 20, 0.22), rgba(0, 0, 0, 0) 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.11' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.27 0 0 0 0 0.13 0.75 0 0 0 -0.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: auto, auto, 900px 600px;
+    overflow-x: hidden;
+  }
+  html, body { height: 100%; }
+  .desk {
+    position: relative;
+    box-sizing: border-box;
+    height: 100%;
+    overflow: hidden;
+    justify-content: flex-end;
+    padding-block: 168px 18px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* ---------- Planner ---------- */
+  .stage { width: min(1080px, calc(100% - 64px), calc((100vh - 168px - 18px - 16px - 52px - 44px) * 1.42)); margin-block: auto; perspective: 2600px; position: relative; z-index: 1; }
+  .book {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.42;
+    container-type: inline-size;
+    transition: transform var(--flip) var(--ease-flip);
+  }
+  .book.pre { opacity: 0; }
+  .book.no-anim .leaf, .book.no-anim { transition: none !important; }
+  .book.intro { animation: slide-in 1.2s cubic-bezier(.16,.8,.24,1) both; }
+  .book.intro .cover-leaf { transition: none; animation: cover-open 1.7s 2s cubic-bezier(.33,.12,.36,1) both; }
+  .book.intro .cover-leaf.turning .face::after, .book.intro .cover-leaf .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5; border-radius: inherit; background: linear-gradient(90deg, rgba(40,25,10,0.2), rgba(40,25,10,0) 60%); opacity: 0; animation: shade 1.7s 2s ease-in-out; }
+  @keyframes cover-open {
+    0% { transform: rotateY(0deg); }
+    22% { transform: rotateY(-14deg); }
+    100% { transform: rotateY(-180deg); }
+  }
+  .book.closed { transform: translateX(-25%); }
+  .book.closed.centered { transform: none; }
+  .cover-leaf { --flip: 1.3s; }
+  .cover-leaf.flipped { transition-timing-function: cubic-bezier(.33,.12,.36,1); }
+  @keyframes slide-in {
+    0% { opacity: 0; translate: 22vw 70vh; rotate: 16deg; }
+    25% { opacity: 1; }
+    80% { translate: -0.6vw -0.4vh; rotate: -1.2deg; }
+    100% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  }
+  @keyframes drop-in { from { opacity: 0; translate: 0 40px; scale: 0.96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  .book::before {
+    content: "";
+    position: absolute;
+    inset: -2.4% -2.2% -2.4% 47.8%;
+    border-radius: 0 2cqw 2cqw 0;
+    background: var(--leather);
+    background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.08), rgba(255,255,255,0) 50%), repeating-linear-gradient(35deg, rgba(255,255,255,0.025) 0 1px, rgba(0,0,0,0) 1px 4px);
+    box-shadow: 0 2.6cqw 4cqw rgba(30, 15, 5, 0.5), 0 0.4cqw 0.8cqw rgba(30, 15, 5, 0.35), inset 0 0 0 0.5cqw var(--leather), inset 0 0 0 0.62cqw rgba(255,255,255,0.18);
+  }
+  .strap {
+    position: absolute; right: -4.4cqw; top: 44%; width: 6.4cqw; height: 9cqw;
+    background: var(--leather-dark); border-radius: 0 1.4cqw 1.4cqw 0;
+    box-shadow: 0.4cqw 0.6cqw 1cqw rgba(30,15,5,0.35);
+  }
+  .strap::after { content: ""; position: absolute; right: 1.4cqw; top: 50%; width: 2.6cqw; height: 2.6cqw; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--metal-1), var(--metal-2) 60%, var(--metal-3)); }
+  .cover-leaf .face { inset: -2.4% -4.4% -2.4% 0; }
+  .leather-in {
+    background: var(--leather-dark);
+    background-image: repeating-linear-gradient(35deg, rgba(255,255,255,0.025) 0 1px, rgba(0,0,0,0) 1px 4px);
+    border-radius: 2cqw 0 0 2cqw;
+    box-shadow: inset 0 0 0 0.5cqw var(--leather-dark), inset 0 0 0 0.62cqw rgba(255,255,255,0.14);
+  }
+  .inner-page { position: absolute; right: 0; top: 2.29%; width: 95.79%; height: 95.42%; border-radius: 0.9cqw 0 0 0.9cqw; box-shadow: inset -2.2cqw 0 2.2cqw -2cqw rgba(60, 40, 20, 0.26); padding: var(--pt) 6.4cqw 3.6cqw 3.4cqw; }
+  .inner-page::before { right: 1.2cqw; }
+
+  .leaf { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; transition: transform var(--flip) var(--ease-flip); }
+  .leaf.peek { transform: rotateY(-14deg); transition: transform 0.4s cubic-bezier(.3,.7,.4,1); }
+  .leaf.flipped { transform: rotateY(-180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  .face.back { transform: rotateY(180deg); }
+  .cover-leaf.turning .face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,25,10,0.2), rgba(40,25,10,0) 60%); animation: shade var(--flip) ease-in-out; pointer-events: none; z-index: 5; border-radius: inherit; }
+  @keyframes shade { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+
+  /* Paper */
+  .page {
+    background-color: var(--paper);
+    --lh: 2.3cqw;
+    --pt: 4.6cqw;
+    background-image: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px) var(--lh));
+    background-position: 0 var(--pt);
+    font-size: 1.5cqw;
+    line-height: var(--lh);
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .page.alt { background-color: var(--paper-alt); background-image: radial-gradient(circle, rgba(91,75,138,0.13) 0.12cqw, rgba(0,0,0,0) 0.14cqw); background-size: 1.6cqw 1.6cqw; }
+  .front.page { border-radius: 0 0.9cqw 0.9cqw 0; box-shadow: inset 2.2cqw 0 2.2cqw -2cqw rgba(60, 40, 20, 0.26); padding: var(--pt) 3.4cqw 3.6cqw 6.4cqw; }
+  .back.page { border-radius: 0.9cqw 0 0 0.9cqw; box-shadow: inset -2.2cqw 0 2.2cqw -2cqw rgba(60, 40, 20, 0.26); padding: var(--pt) 6.4cqw 3.6cqw 3.4cqw; }
+  .page::before {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 2.4cqw;
+    background:
+      radial-gradient(circle, var(--leather-dark) 0.55cqw, rgba(0,0,0,0) 0.62cqw) 50% 13% / 2.4cqw 2.4cqw no-repeat,
+      radial-gradient(circle, var(--leather-dark) 0.55cqw, rgba(0,0,0,0) 0.62cqw) 50% 21% / 2.4cqw 2.4cqw no-repeat,
+      radial-gradient(circle, var(--leather-dark) 0.55cqw, rgba(0,0,0,0) 0.62cqw) 50% 29% / 2.4cqw 2.4cqw no-repeat,
+      radial-gradient(circle, var(--leather-dark) 0.55cqw, rgba(0,0,0,0) 0.62cqw) 50% 71% / 2.4cqw 2.4cqw no-repeat,
+      radial-gradient(circle, var(--leather-dark) 0.55cqw, rgba(0,0,0,0) 0.62cqw) 50% 79% / 2.4cqw 2.4cqw no-repeat,
+      radial-gradient(circle, var(--leather-dark) 0.55cqw, rgba(0,0,0,0) 0.62cqw) 50% 87% / 2.4cqw 2.4cqw no-repeat;
+  }
+  .front.page::before { left: 1.2cqw; }
+  .back.page::before { right: 1.2cqw; }
+  .folio { position: absolute; bottom: 1.5cqw; font-family: var(--font-type); font-size: 1.15cqw; color: var(--ink-soft); }
+  .front .folio { right: 3cqw; }
+  .back .folio { left: 3cqw; }
+
+  /* Ring binder */
+  .rings { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; z-index: 60; pointer-events: none; }
+  .rail { position: absolute; left: -0.9cqw; top: 6%; bottom: 6%; width: 1.8cqw; border-radius: 0.6cqw; background: linear-gradient(90deg, var(--metal-3), var(--metal-1) 45%, var(--metal-2) 70%, var(--metal-3)); box-shadow: 0 0 0.8cqw rgba(0,0,0,0.35); }
+  .ring { position: absolute; left: -2.6cqw; width: 5.2cqw; height: 1.5cqw; translate: 0 -50%; border-radius: 50%; border: 0.42cqw solid var(--metal-2); border-top-color: var(--metal-1); border-bottom-color: var(--metal-3); box-shadow: 0 0.3cqw 0.4cqw rgba(0,0,0,0.3); }
+  .book.closed .rail { opacity: 0.65; }
+
+  /* Cover */
+  .cover {
+    background: var(--leather);
+    background-image: radial-gradient(circle at 75% 10%, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), repeating-linear-gradient(35deg, rgba(255,255,255,0.025) 0 1px, rgba(0,0,0,0) 1px 4px);
+    border-radius: 0 2cqw 2cqw 0;
+    color: #fff;
+    box-shadow: 0 2.6cqw 4cqw rgba(30, 15, 5, 0.35);
+  }
+  .cover::before { content: ""; position: absolute; inset: 1.4cqw; border: 0.2cqw dashed rgba(255,255,255,0.28); border-radius: 1cqw; }
+  .inside-cover { background: var(--leather-dark); border-radius: 1.4cqw 0 0 1.4cqw; }
+
+  /* Collage atoms */
+  .abs { position: absolute; }
+  .tag {
+    display: inline-block;
+    font-family: var(--font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    background: var(--violet);
+    color: #fff;
+    padding: 0.5cqw 1cqw 0.45cqw;
+  }
+  .tag.rose { background: var(--rose); color: var(--violet-deep); }
+  .tag.white { background: #fff; color: var(--ink); }
+  .tag.ink { background: var(--ink); color: #fff; }
+  .tape { position: absolute; width: 7cqw; height: 2.2cqw; background: var(--tape); box-shadow: 0 0.1cqw 0.3cqw rgba(0,0,0,0.12); z-index: 3; }
+  .clip {
+    position: absolute; width: 2.2cqw; height: 6cqw; z-index: 4;
+    border: 0.32cqw solid var(--metal-2); border-radius: 1.2cqw; border-top-color: var(--metal-1);
+  }
+  .clip::after { content: ""; position: absolute; left: 0.35cqw; right: 0.35cqw; top: 0.8cqw; bottom: 1.4cqw; border: 0.28cqw solid var(--metal-2); border-radius: 0.8cqw; border-bottom: 0; }
+  .polaroid { background: #fff; padding: 1cqw 1cqw 3.4cqw; box-shadow: 0.3cqw 0.5cqw 1.2cqw rgba(30,15,5,0.25); }
+  .polaroid .shot { background: var(--violet-soft); display: block; overflow: hidden; }
+  .polaroid figcaption { font-family: var(--font-title); font-size: 2.2cqw; color: var(--ink); text-align: center; margin-top: 0.6cqw; line-height: 1; }
+  .torn { position: relative; }
+  .torn .fiber { position: absolute; inset: -0.5cqw -0.2cqw -0.9cqw 0.2cqw; background: #e4dccd; clip-path: polygon(0.0% 0.34%, 2.0% 0.15%, 6.3% 2.27%, 8.5% 1.17%, 9.0% 0.47%, 11.4% 2.27%, 12.6% 1.39%, 19.2% 1.75%, 20.9% 2.11%, 22.7% 0.69%, 23.4% 0.86%, 24.7% 2.11%, 25.8% 0.32%, 26.7% 1.83%, 33.8% 0.23%, 37.7% 1.66%, 37.9% 1.69%, 40.8% 2.28%, 45.3% 2.02%, 45.9% 1.21%, 49.5% 0.47%, 49.8% 0.36%, 58.2% 1.27%, 62.0% 1.22%, 64.2% 0.17%, 65.0% 2.17%, 66.1% 1.22%, 69.1% 1.68%, 70.5% 0.53%, 83.1% 0.59%, 90.1% 0.03%, 90.2% 0.82%, 96.2% 0.64%, 99.2% 1.02%, 99.9% 0.90%, 100.0% 2.00%, 100.0% 98.51%, 98.0% 99.30%, 97.5% 98.07%, 89.1% 99.99%, 80.8% 98.33%, 76.6% 99.58%, 76.4% 98.25%, 70.8% 99.93%, 66.3% 98.07%, 58.9% 98.48%, 57.4% 98.02%, 52.1% 98.84%, 50.5% 99.64%, 44.6% 98.06%, 43.6% 99.12%, 41.8% 99.83%, 41.0% 98.79%, 39.6% 99.01%, 38.6% 99.05%, 36.0% 99.69%, 34.2% 99.76%, 30.0% 98.84%, 28.9% 99.09%, 23.2% 99.75%, 20.2% 99.12%, 17.5% 98.55%, 17.0% 98.57%, 16.6% 99.06%, 14.0% 99.21%, 10.7% 99.28%, 9.5% 99.55%, 8.5% 99.60%, 6.3% 99.11%, 1.7% 99.78%, 1.3% 98.55%, 0.0% 98.58%); }
+  .torn .sheet {
+    position: relative;
+    clip-path: polygon(0.0% 0.25%, 3.7% 0.87%, 4.7% 2.86%, 5.8% 1.80%, 6.3% 1.32%, 7.0% 2.46%, 7.2% 1.90%, 9.1% 1.26%, 11.8% 3.34%, 12.4% 2.94%, 14.4% 1.03%, 15.1% 2.41%, 18.1% 2.21%, 22.3% 3.68%, 29.0% 3.06%, 30.8% 1.21%, 32.4% 4.12%, 36.6% 0.50%, 37.2% 1.76%, 39.7% 3.18%, 42.5% 0.64%, 43.4% 2.05%, 50.7% 0.16%, 53.6% 2.81%, 54.8% 3.21%, 57.7% 2.41%, 58.2% 3.68%, 62.7% 1.32%, 63.9% 2.92%, 65.1% 2.50%, 81.6% 2.44%, 82.7% 1.92%, 85.8% 3.53%, 94.8% 3.97%, 97.6% 1.99%, 100.0% 2.79%, 100.0% 97.88%, 99.3% 99.05%, 95.8% 99.99%, 88.4% 98.49%, 88.3% 98.67%, 87.1% 97.96%, 86.4% 96.57%, 82.2% 97.51%, 81.9% 98.14%, 76.8% 97.78%, 70.1% 97.57%, 66.9% 99.81%, 64.7% 96.76%, 54.9% 97.19%, 48.5% 96.85%, 46.2% 97.13%, 44.9% 98.59%, 41.5% 98.56%, 39.1% 99.63%, 38.6% 97.72%, 35.9% 99.78%, 28.5% 99.76%, 27.8% 99.25%, 24.8% 99.42%, 23.3% 98.78%, 23.2% 99.81%, 17.6% 100.00%, 16.8% 99.46%, 15.1% 99.63%, 12.9% 98.69%, 11.7% 99.91%, 8.1% 96.85%, 6.1% 97.79%, 5.9% 99.47%, 2.3% 99.09%, 0.0% 98.75%);
+    background-color: #fffdf8;
+    background-image:
+      linear-gradient(90deg, rgba(0,0,0,0) 0 4.2cqw, rgba(214,110,128,0.6) 4.2cqw calc(4.2cqw + 1.5px), rgba(0,0,0,0) calc(4.2cqw + 1.5px)),
+      repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 calc(3.2cqw - 1px), rgba(120,140,210,0.38) calc(3.2cqw - 1px) 3.2cqw);
+    background-position: 0 0, 0 2.6cqw;
+    padding: 4cqw 2.6cqw 4.4cqw 5.6cqw;
+  }
+  .hand-quote { font-family: var(--font-hand); font-weight: 700; font-size: 2.85cqw; line-height: 3.2cqw; color: var(--violet-deep); margin: 0; }
+  .hand-quote em { font-style: normal; color: var(--rose-deep); background: linear-gradient(100deg, rgba(0,0,0,0) 1%, var(--marker) 3%, var(--marker) 96%, rgba(0,0,0,0) 99%) 0 75% / 100% 55% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.15em; }
+  .ticket {
+    display: flex; align-items: stretch;
+    background: var(--rose-soft);
+    color: var(--violet-deep);
+    font-family: var(--font-type);
+    box-shadow: 0.3cqw 0.5cqw 1cqw rgba(30,15,5,0.22);
+    -webkit-mask: radial-gradient(circle at 0 50%, transparent 0.9cqw, #000 0.95cqw) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 0.9cqw, #000 0.95cqw) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle at 0 50%, transparent 0.9cqw, #000 0.95cqw) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 0.9cqw, #000 0.95cqw) right / 51% 100% no-repeat;
+  }
+  .ticket .main { padding: 1cqw 1.4cqw 1cqw 2cqw; border-right: 0.18cqw dashed var(--rose); }
+  .ticket .stub { padding: 1cqw 1.8cqw 1cqw 1.2cqw; display: grid; place-items: center; font-family: var(--font-label); font-size: 1.2cqw; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .ticket b { font-family: var(--font-label); font-weight: 400; display: block; font-size: 1.4cqw; letter-spacing: 0.04em; }
+  .ticket span { font-size: 1.1cqw; }
+
+  /* Headings */
+  .sec { display: flex; align-items: flex-start; gap: 1.2cqw; margin: 0; }
+  .sec .no { font-family: var(--font-label); font-size: 1.2cqw; line-height: 1; background: var(--rose); color: var(--violet-deep); padding: 0.45cqw 0.8cqw; transform: rotate(-4deg); margin-top: 1.4cqw; flex: none; }
+  .sec h3 { margin: 0; font-family: var(--font-title); font-weight: 400; font-size: 4.3cqw; line-height: calc(var(--lh) * 2); color: var(--ink); text-wrap: balance; }
+  .sec h3 em, .page h2 em, .face em.t { color: var(--rose-deep); font-style: normal; }
+
+  /* Text */
+  .page p { margin: 0 0 0.8cqw; }
+  .page .card p, .page .torn p { line-height: 1.5; }
+  .page strong, .page mark {
+    font-weight: 800;
+    color: var(--ink);
+    background: linear-gradient(100deg, rgba(0,0,0,0) 0.5%, var(--marker) 2%, var(--marker) 97%, rgba(0,0,0,0) 99%);
+    background-size: 100% 74%;
+    background-position: 0 70%;
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    padding: 0 0.25em;
+    margin: 0 -0.1em;
+    border-radius: 0.2em;
+  }
+  .page strong.v { background-image: linear-gradient(100deg, rgba(0,0,0,0) 0.5%, var(--marker-violet) 2%, var(--marker-violet) 97%, rgba(0,0,0,0) 99%); }
+  .active strong, .active mark { animation: sweep 0.9s 0.35s cubic-bezier(.4,0,.2,1) both; }
+  @keyframes sweep { from { background-size: 0% 74%; } to { background-size: 100% 74%; } }
+
+  /* Handwritten margin notes */
+  .mnote {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    color: var(--rose-deep);
+    font-size: 2.15cqw;
+    line-height: var(--lh, 1);
+    transform: rotate(-3deg);
+  }
+  .mnote.violet { color: var(--violet); }
+  .float-r { float: right; width: 36%; margin: 0.4cqw -1.6cqw 0.8cqw 1.6cqw; text-align: center; }
+  .float-l { float: left; width: 36%; margin: 0.4cqw 1.6cqw 0.8cqw -1cqw; text-align: center; }
+  .active .mnote, .active .pop { animation: pop 0.6s cubic-bezier(.3,1.4,.5,1) both; }
+  .active .d1 { animation-delay: 0.5s; } .active .d2 { animation-delay: 0.75s; } .active .d3 { animation-delay: 1s; } .active .d4 { animation-delay: 1.25s; } .active .d5 { animation-delay: 1.5s; }
+  .anim-ready .face:not(.active) .mnote, .anim-ready .face:not(.active) .pop { opacity: 0; }
+  .anim-ready .face:not(.active) .draw { stroke-dashoffset: 1; }
+  .anim-ready .face:not(.active) strong, .anim-ready .face:not(.active) mark { background-size: 0% 74%; }
+  @keyframes pop { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+
+  /* Doodles */
+  .doodle { display: block; width: 100%; height: auto; overflow: visible; color: var(--violet); }
+  .doodle .ink, .doodle path, .doodle circle, .doodle rect, .doodle line, .doodle polyline, .doodle ellipse { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .doodle .rose { stroke: var(--rose-deep); }
+  .doodle .fill-rose { fill: var(--marker); stroke: none; }
+  .doodle text { fill: var(--ink-soft); stroke: none; font-family: var(--font-hand); font-weight: 700; font-size: 17px; }
+  .doodle text.r { fill: var(--rose-deep); }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .active .draw { animation: draw 1.3s 0.3s ease-in-out both; }
+  .active .draw.late { animation-delay: 1s; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  /* Hand-drawn boxes (schemas) */
+  .sketch-box { border: 0.22cqw solid var(--violet); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 0.7cqw 0.8cqw; background: #fff; font-family: var(--font-hand); font-weight: 700; font-size: 1.9cqw; line-height: 1; color: var(--violet-deep); text-align: center; }
+  .sketch-box.rose { border-color: var(--rose-deep); color: var(--rose-deep); background: var(--rose-soft); }
+  .flow { display: flex; align-items: center; justify-content: space-between; gap: 0.4cqw; clear: both; }
+  .flow .arrow { font-family: var(--font-hand); font-size: 2.2cqw; color: var(--rose-deep); font-weight: 700; flex: none; }
+  .flow.tight .sketch-box { font-size: 1.6cqw; }
+  .flow-col { display: grid; gap: 0.3cqw; justify-items: center; }
+  .flow-col .arrow { line-height: 0.8; }
+
+  .typebox { border: 0.15cqw solid var(--ink); padding: 1.2cqw 1.4cqw; font-family: var(--font-type); font-size: 1.3cqw; line-height: 1.55; background: rgba(255,255,255,0.7); }
+  .typebox .k { color: var(--ink-soft); }
+
+  /* Section-specific */
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; font-size: 1.4cqw; font-weight: 700; }
+  .toc li { display: flex; gap: 1cqw; align-items: center; height: var(--lh); line-height: var(--lh); }
+  .toc span { font-family: var(--font-title); font-size: 2.3cqw; color: var(--rose-deep); width: 1.6cqw; line-height: 1; }
+  .card { background: #fff; padding: 1.4cqw 1.6cqw; box-shadow: 0.25cqw 0.45cqw 1cqw rgba(30,15,5,0.16); position: relative; }
+  .card h4 { margin: 0 0 0.6cqw; }
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2cqw; margin-top: 1.8cqw; position: relative; }
+  .tool { background: #fff; padding: 1.8cqw 1cqw 1.2cqw; box-shadow: 0.25cqw 0.45cqw 1cqw rgba(30,15,5,0.18); position: relative; font-size: 1.28cqw; line-height: 1.35; color: var(--ink-soft); text-align: center; }
+  .tool:nth-child(1) { transform: rotate(-2deg); } .tool:nth-child(2) { transform: rotate(1.5deg); } .tool:nth-child(3) { transform: rotate(-1deg); }
+  .tool .tape { left: 50%; top: -1cqw; translate: -50% 0; width: 5cqw; height: 1.8cqw; }
+  .tool .tag { font-size: 1.15cqw; margin-bottom: 0.7cqw; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .checks li { display: grid; grid-template-columns: 3cqw 1fr; gap: 1cqw; align-items: start; margin-bottom: 0.6cqw; }
+  .checks svg { width: 3cqw; height: 3cqw; color: var(--violet); }
+  .lessons { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .lessons li { display: grid; grid-template-columns: 3.4cqw 1fr; column-gap: 1cqw; }
+  .lessons .n { font-family: var(--font-title); font-size: 3.6cqw; line-height: calc(var(--lh) * 1.4); color: var(--rose-deep); grid-row: 1 / span 2; }
+  .lessons b { font-family: var(--font-label); font-weight: 400; text-transform: uppercase; line-height: var(--lh); font-size: 1.22cqw; letter-spacing: 0.02em; color: var(--violet-deep); }
+  .lessons p { margin: 0; font-size: 1.45cqw; line-height: var(--lh); }
+  .big-quote { font-family: var(--font-display); font-size: 3.3cqw; line-height: 1.08; color: var(--ink); margin: 0; text-wrap: balance; }
+  .big-quote em { color: var(--rose-deep); }
+  .signature { font-family: var(--font-hand); font-size: 5cqw; line-height: 1.35; color: var(--violet); transform: rotate(-6deg); display: inline-block; position: relative; z-index: 2; padding: 0 0.6cqw; }
+  .cnotes { list-style: none; margin: 0; padding: 0; }
+  .cnotes li { position: relative; padding-left: 2.6cqw; margin-bottom: 0.6cqw; }
+  .cnotes li::before { content: "→"; position: absolute; left: 0; font-family: var(--font-hand); font-weight: 700; font-size: 2cqw; color: var(--rose-deep); }
+  .def .tag { font-size: 1.05cqw; margin-right: 0.6cqw; vertical-align: 0.15cqw; }
+  .page p.def { margin-bottom: 0.8cqw; }
+  .manif { list-style: none; margin: 0 0 0.8cqw; padding: 0 0 0 1.4cqw; }
+  .manif li { position: relative; padding-left: 2.4cqw; }
+  .manif li span.n { position: absolute; left: 0; font-family: var(--font-title); color: var(--rose-deep); font-size: 1.9cqw; }
+  .manif em { font-style: normal; font-family: var(--font-hand); font-weight: 700; font-size: 1.8cqw; color: var(--violet); }
+  .ai-note { font-size: 1.2cqw; color: var(--ink-soft); font-style: italic; font-weight: 500; }
+
+  /* Click zones and controls */
+  .zone { position: absolute; top: 0; height: 100%; width: 50%; z-index: 70; cursor: pointer; background: none; border: 0; padding: 0; }
+  .zone.next { right: 0; }
+  .zone.prev { left: 0; }
+  .zone:focus, .zone:focus-visible { outline: none; }
+  .book.closed .zone.prev { display: none; }
+  .id-card { position: relative; background: #fff; padding: 1.6cqw 1.8cqw 1.4cqw; box-shadow: 0.25cqw 0.45cqw 1cqw rgba(30,15,5,0.18); transform: rotate(-1.4deg); display: grid; gap: 0.6cqw; }
+  .id-row { display: flex; align-items: center; gap: 1.2cqw; }
+  .id-row .tag { font-size: 1cqw; width: 7.4cqw; text-align: center; flex: none; }
+  .id-row .hand { font-family: var(--font-hand); font-weight: 700; font-size: 2.3cqw; line-height: 1.1; color: var(--violet-deep); }
+  .controls { display: flex; align-items: center; gap: 14px; background: rgba(51, 41, 90, 0.9); color: #fbf6ee; border-radius: 999px; padding: 6px 8px; font-size: 14px; position: relative; z-index: 1; animation: drop-in 0.9s 0.3s cubic-bezier(.2,.8,.2,1) both; }
+  .controls button { font: inherit; font-weight: 800; color: var(--violet-deep); background: var(--paper); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: transform 0.15s, background 0.15s; }
+  .controls button:hover:not(:disabled) { background: #fff; transform: translateY(-1px); }
+  .controls button:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+  .controls button:disabled { opacity: 0.45; cursor: default; }
+  .counter { min-width: 120px; text-align: center; font-variant-numeric: tabular-nums; }
+  .keys { color: var(--violet-deep); background: rgba(255, 255, 255, 0.78); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; margin: 0; position: relative; z-index: 1; }
+
+  /* ---------- Desk props ---------- */
+  .prop { position: absolute; pointer-events: none; z-index: 0; }
+  .mug { left: 2%; top: 14px; width: 110px; height: 110px; animation: prop-in 0.8s 0.5s both; }
+  .mug .saucer { position: absolute; inset: 0; border-radius: 50%; background: #efe9e1; box-shadow: 0 8px 16px rgba(30,15,5,0.4); }
+  .mug .cup { position: absolute; inset: 16px; border-radius: 50%; background: var(--rose); box-shadow: inset 0 0 0 6px #e5a5ae; }
+  .mug .coffee { position: absolute; inset: 26px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #8a5a3a, #4a2a17 70%); }
+  .mug .handle { position: absolute; right: -6px; top: 44px; width: 30px; height: 22px; border: 7px solid var(--rose); border-left: 0; border-radius: 0 14px 14px 0; }
+  .mug .ripple { position: absolute; inset: 26px; border-radius: 50%; border: 2px solid rgba(255, 230, 200, 0.35); animation: ripple 3.2s ease-out infinite; }
+  .mug .ripple:nth-child(5) { animation-delay: 1.6s; }
+  @keyframes ripple { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+  .steam { position: absolute; left: 44px; top: -10px; width: 40px; height: 60px; }
+  .steam i { position: absolute; bottom: 0; width: 14px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.35); filter: blur(6px); animation: steam 3.4s ease-in-out infinite; }
+  .steam i:nth-child(2) { left: 16px; animation-delay: 1.1s; }
+  .steam i:nth-child(3) { left: 30px; animation-delay: 2.2s; }
+  @keyframes steam { 0% { transform: translateY(20px) scaleX(0.8); opacity: 0; } 40% { opacity: 0.8; } 100% { transform: translateY(-40px) scaleX(1.4); opacity: 0; } }
+  @keyframes prop-in { from { opacity: 0; translate: 0 -16px; } to { opacity: 1; translate: 0 0; } }
+
+  /* dated post-its: top band */
+  .dated { position: absolute; z-index: 0; left: 150px; right: 16px; top: 14px; display: flex; justify-content: center; align-items: flex-start; gap: 3%; }
+  .entry { position: relative; font-family: var(--font-note); color: var(--note-ink); padding: 18px 16px 16px; font-size: 15px; line-height: 1.3; box-shadow: 0 10px 14px -6px rgba(30,15,5,0.45); transition: transform 0.25s; animation: prop-in 0.8s 0.7s both; }
+  .entry::before { content: ""; position: absolute; left: 50%; top: -9px; width: 64px; height: 20px; translate: -50% 0; background: rgba(255,255,255,0.5); transform: rotate(-3deg); }
+  .entry time { display: block; font-family: var(--font-title); font-size: 30px; line-height: 1; color: var(--rose-deep); }
+  .entry b { display: block; margin: 4px 0 6px; font-family: var(--font-label); font-weight: 400; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--violet-deep); }
+  .entry p { margin: 0; }
+  .entry.e1 { background: var(--note-yellow); transform: rotate(4deg); }
+  .entry.e2 { background: var(--note-pink); transform: rotate(-3deg); animation-delay: 0.85s; }
+  .entry.e3 { background: #dcd3f2; transform: rotate(2.5deg); animation-delay: 1s; }
+  .entry:hover { transform: rotate(0deg) scale(1.04); }
+  .entry { width: clamp(150px, 18vw, 220px); font-size: 14px; padding: 15px 13px 13px; }
+  .entry time { font-size: 26px; }
+
+  /* phone + earphones: top band, right, tucked under the notebook */
+  .phone-set { right: max(16px, 3%); top: -22px; width: 270px; height: 280px; animation: prop-in 0.8s 0.9s both; }
+  .phone-set .buds { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 4px rgba(60, 30, 20, 0.28)); }
+  .phone2 { position: absolute; right: 6px; top: 0; width: 136px; height: 270px; border-radius: 24px; background: #1f1b2b; padding: 7px; transform: rotate(7deg); box-shadow: 0 14px 20px rgba(60, 30, 20, 0.4), inset 0 0 0 1.5px #4a4460; animation: buzz 7s 4s infinite; }
+  .phone2 .lock { position: relative; height: 100%; border-radius: 18px; overflow: hidden; padding: 22px 8px 10px; color: #fff; text-align: center; background: linear-gradient(165deg, #5b4b8a 0%, #8b6bb0 45%, #d48a95 100%); }
+  .phone2 .lock::before { content: ""; position: absolute; top: 6px; left: 50%; width: 38px; height: 10px; translate: -50% 0; border-radius: 6px; background: #1f1b2b; }
+  .phone2 .date { font-size: 9px; font-weight: 700; opacity: 0.9; }
+  .phone2 .time { font-family: var(--font-body); font-size: 36px; font-weight: 800; line-height: 1; margin: 2px 0 10px; }
+  .phone2 .notif { text-align: left; background: rgba(255, 255, 255, 0.9); color: var(--ink); border-radius: 12px; padding: 7px 8px 8px; animation: notif 0.7s 1.6s cubic-bezier(.2,.9,.3,1.2) both; }
+  .phone2 .app { display: flex; align-items: center; gap: 5px; font-size: 8px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+  .phone2 .app i { width: 12px; height: 12px; border-radius: 3px; background: var(--rose-deep); display: grid; place-items: center; font-style: normal; color: #fff; font-size: 8px; }
+  .phone2 .app span:last-child { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 7.5px; white-space: nowrap; }
+  .phone2 .notif b { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.2; font-weight: 800; color: var(--violet-deep); }
+  .phone2 .notif small { display: block; margin-top: 2px; font-size: 9px; line-height: 1.2; color: var(--ink-soft); }
+  .phone2 .bar { position: absolute; bottom: 7px; left: 50%; width: 46px; height: 4px; translate: -50% 0; border-radius: 3px; background: rgba(255,255,255,0.8); }
+  @keyframes notif { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: none; } }
+  @keyframes buzz { 0%, 90%, 100% { translate: 0 0; } 91% { translate: -2px 0; } 92% { translate: 2px 0; } 93% { translate: -2px 0; } 94% { translate: 2px 0; } 95% { translate: 0 0; } }
+  .dated { right: 300px; }
+
+  /* stationery: bottom band, right */
+  .stationery { left: 1.5%; bottom: 10px; width: 300px; height: 250px; transform: scale(0.62); transform-origin: left bottom; animation: prop-in 0.8s 1.05s both; }
+  .hl { position: absolute; width: 168px; height: 28px; border-radius: 7px 14px 14px 7px; box-shadow: 0 8px 10px rgba(60, 30, 40, 0.25), inset 0 -5px 0 rgba(0,0,0,0.08); }
+  .hl::before { content: ""; position: absolute; right: -2px; top: -2px; width: 56px; height: 32px; border-radius: 6px 16px 16px 6px; background: inherit; filter: brightness(0.82); }
+  .hl::after { content: ""; position: absolute; left: -12px; top: 7px; width: 14px; height: 14px; clip-path: polygon(100% 0, 0 30%, 0 70%, 100% 100%); background: inherit; filter: brightness(0.7); }
+  .hl span { position: absolute; left: 34px; top: 7px; font-family: var(--font-label); font-size: 9px; letter-spacing: 0.1em; color: rgba(255,255,255,0.9); }
+  .hl.rose { left: 70px; top: 40px; background: #ec8ea6; transform: rotate(-24deg); }
+  .hl.violet { left: 96px; top: 96px; background: #9a86d8; transform: rotate(-8deg); }
+  .washi { position: absolute; left: 4px; top: 128px; width: 96px; height: 96px; border-radius: 50%; background: repeating-conic-gradient(#f6c6cf 0 12deg, #fbe9ec 12deg 24deg); box-shadow: 0 8px 12px rgba(60, 30, 40, 0.25); }
+  .washi::before { content: ""; position: absolute; inset: 30px; border-radius: 50%; background: #d8b48b; box-shadow: inset 0 2px 4px rgba(0,0,0,0.15); }
+  .washi::after { content: ""; position: absolute; left: 82px; top: 54px; width: 120px; height: 26px; background: repeating-linear-gradient(90deg, #f6c6cf 0 10px, #fbe9ec 10px 20px); opacity: 0.92; transform: rotate(8deg); clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%); }
+  .clips { position: absolute; right: 6px; top: 6px; width: 90px; height: 70px; overflow: visible; }
+
+  @media (max-width: 1300px), (max-height: 760px) {
+    .stationery { display: none; }
+  }
+  @media (max-width: 960px) {
+    .mug { display: none; }
+    .dated { left: 16px; right: 290px; gap: 2%; }
+    .entry { width: clamp(140px, 17vw, 200px); }
+  }
+  /* ---------- Phone width: pages stacked ---------- */
+  @media (max-width: 760px) {
+    .desk { padding-block: 28px 32px; height: auto; overflow: visible; justify-content: flex-start; }
+    .prop { display: none; }
+    .desk { padding-block: 28px 32px; }
+    .phone-set { display: block; position: relative; left: auto; right: auto; top: auto; bottom: auto; translate: none; margin-top: 8px; order: 10; }
+    .dated { order: 9; }
+    .dated { position: static; width: 100%; display: grid; gap: 22px; padding-top: 10px; }
+    .entry { width: auto; font-size: 16px; }
+    .entry.e1 { transform: rotate(1.5deg); } .entry.e2 { transform: rotate(-1.5deg); } .entry.e3 { transform: rotate(1deg); }
+    .stage { perspective: none; width: 100%; margin-block: 0; }
+    .book.pre { opacity: 1; }
+    .book, .book.closed { aspect-ratio: auto; transform: none; display: grid; gap: 20px; container-type: inline-size; animation: none; }
+    .book::before, .rings, .zone, .controls, .keys, .blank, .strap { display: none; }
+    .leaf, .leaf.flipped { position: static; width: auto; height: auto; transform: none; display: contents; }
+    .face, .face.back { position: relative; transform: none; inset: auto; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 22px rgba(30, 15, 5, 0.35); }
+    .face.cover { min-height: 150cqw; }
+    .front.page, .back.page, .inner-page { padding: var(--pt) 6cqw 10cqw 9cqw; }
+    .cover-leaf .face { inset: auto; }
+    .leather-in { background: none; box-shadow: 0 10px 22px rgba(30, 15, 5, 0.35); }
+    .inner-page { position: relative; top: 0; width: auto; height: auto; border-radius: 10px; }
+    .page::before { display: none; }
+    .page { --lh: 6.4cqw; --pt: 9.6cqw; font-size: 4.1cqw; }
+    .page.alt { background-size: 4.4cqw 4.4cqw; background-image: radial-gradient(circle, rgba(91,75,138,0.13) 0.3cqw, rgba(0,0,0,0) 0.35cqw); }
+    .m-scale { font-size: 2.7cqw; }
+    .m-scale .sec h3 { font-size: 10cqw; }
+    .sec .no { font-size: 3.2cqw; margin-top: 3.6cqw; }
+    .sec h3 { font-size: 10cqw; line-height: calc(var(--lh) * 2); }
+    .mnote { font-size: 5.6cqw; }
+    .sketch-box { font-size: 4.8cqw; }
+    .flow .arrow { font-size: 6cqw; }
+    .typebox { font-size: 3.5cqw; }
+    .id-card { padding: 5cqw 4.4cqw 4cqw; gap: 2cqw; }
+    .id-row .tag { font-size: 2.8cqw; width: 18cqw; }
+    .id-row .hand { font-size: 5.6cqw; }
+    .toc { font-size: 3.8cqw; } .toc span { font-size: 6cqw; width: 4cqw; }
+    .tools { grid-template-columns: 1fr; gap: 6cqw; margin-top: 6cqw; }
+    .tool { font-size: 3.8cqw; padding: 5cqw 4cqw 3cqw; }
+    .tool .tag { font-size: 3.4cqw; }
+    .tool .tape { width: 14cqw; height: 4.6cqw; top: -2.6cqw; }
+    .lessons { gap: 0; } .lessons li { grid-template-columns: 8cqw 1fr; } .lessons .n { font-size: 9cqw; } .lessons b { font-size: 3.4cqw; } .lessons p { font-size: 4cqw; }
+    .charte { float: none !important; width: auto !important; margin: 3cqw 0 5cqw !important; }
+    .charte .tag { font-size: 3cqw !important; }
+    .charte .mnote { font-size: 5.4cqw !important; }
+    .fin-tag { font-size: 3.2cqw !important; }
+    .team-pola { width: 72cqw !important; }
+    .fin-title + .signature { margin: 0 0 8cqw !important; line-height: 1.3; }
+    .fin-title { font-size: 13cqw !important; margin-bottom: 4cqw !important; }
+    .ticket .main { padding: 2.4cqw 3cqw 2.4cqw 4.4cqw; }
+    .ticket b { font-size: 4cqw; } .ticket span { font-size: 3.2cqw; } .ticket .stub { font-size: 3.2cqw; padding: 2cqw 3.6cqw 2cqw 2.4cqw; }
+    .cnotes li { padding-left: 6cqw; } .cnotes li::before { font-size: 5cqw; }
+    .def .tag { font-size: 2.8cqw; } .manif li { padding-left: 6cqw; } .manif li span.n { font-size: 5cqw; } .manif em { font-size: 4.6cqw; }
+    .checks svg { width: 7cqw; height: 7cqw; } .checks li { grid-template-columns: 7cqw 1fr; gap: 3cqw; }
+    .big-quote { font-size: 8.4cqw; }
+    .hand-quote { font-size: 7cqw; line-height: 8cqw; }
+    .torn .sheet { padding: 10cqw 5cqw 10cqw 12cqw; background-position: 0 0, 0 6.4cqw; background-image: linear-gradient(90deg, rgba(0,0,0,0) 0 9cqw, rgba(214,110,128,0.6) 9cqw calc(9cqw + 1.5px), rgba(0,0,0,0) calc(9cqw + 1.5px)), repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 calc(8cqw - 1px), rgba(120,140,210,0.38) calc(8cqw - 1px) 8cqw); }
+    .torn .tag { left: 11cqw !important; top: 3cqw !important; }
+    .signature { font-size: 13cqw; }
+    .ai-note { font-size: 3.4cqw; }
+    .folio { font-size: 3cqw; bottom: 3cqw; }
+    .float-r, .float-l { width: 40%; }
+    .card { padding: 4cqw 4.4cqw; }
+    .tag { padding: 1.2cqw 2.4cqw 1.1cqw; }
+    .mobile-static { position: static !important; transform: none !important; margin: 4cqw 0 0 !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+</svg>
+
+<div class="desk">
+  <div class="prop mug" aria-hidden="true">
+    <div class="saucer"></div><div class="cup"></div><div class="coffee"></div>
+    <div class="ripple"></div><div class="ripple"></div>
+    <div class="handle"></div>
+    <div class="steam"><i></i><i></i><i></i></div>
+  </div>
+  <div class="prop phone-set">
+    <svg class="buds" viewBox="0 0 270 280" aria-hidden="true">
+      <g fill="none" stroke="#f4f1ec" stroke-width="3.2" stroke-linecap="round">
+        <path d="M150 300 C140 250 70 250 72 196 C74 160 110 150 104 118"/>
+        <path d="M104 118 C98 98 78 86 62 80"/>
+        <path d="M104 118 C112 98 116 78 112 62"/>
+      </g>
+      <path d="M150 300 C140 250 70 250 72 196 C74 160 110 150 104 118" fill="none" stroke="#c9c3cf" stroke-width="0.8"/>
+      <rect x="97" y="112" width="14" height="10" rx="4" fill="#f4f1ec" stroke="#c9c3cf"/>
+      <rect x="56" y="70" width="11" height="22" rx="5" transform="rotate(-55 61 81)" fill="#f4f1ec" stroke="#c9c3cf"/>
+      <circle cx="46" cy="72" r="15" fill="#fbfaf7" stroke="#c9c3cf"/><circle cx="46" cy="72" r="7.5" fill="#e6e1ea"/>
+      <rect x="106" y="52" width="11" height="22" rx="5" transform="rotate(10 111 63)" fill="#f4f1ec" stroke="#c9c3cf"/>
+      <circle cx="108" cy="40" r="15" fill="#fbfaf7" stroke="#c9c3cf"/><circle cx="108" cy="40" r="7.5" fill="#e6e1ea"/>
+    </svg>
+    <div class="phone2" role="img" aria-label="Téléphone avec un rappel : livrable à rendre le 6 novembre">
+      <div class="lock">
+        <div class="date">vendredi 30 octobre</div>
+        <div class="time">11:12</div>
+        <div class="notif">
+          <div class="app"><i>✓</i><span>Rappels</span><span>à l'instant</span></div>
+          <b>Livrable à rendre le 6 novembre</b>
+          <small>Carnet de bord · agilité</small>
+        </div>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </div>
+  <div class="prop stationery" aria-hidden="true">
+    <div class="washi"></div>
+    <div class="hl rose"><span>HIGHLIGHT</span></div>
+    <div class="hl violet"><span>HIGHLIGHT</span></div>
+    <svg class="clips" viewBox="0 0 90 70">
+      <g fill="none" stroke-width="2.6" stroke-linecap="round">
+        <path d="M14 10 L52 10 Q60 10 60 18 Q60 26 52 26 L20 26 Q14 26 14 20 Q14 16 20 16 L48 16" stroke="#a9adb8" transform="rotate(-18 37 18)"/>
+        <path d="M30 44 L68 44 Q76 44 76 52 Q76 60 68 60 L36 60 Q30 60 30 54 Q30 50 36 50 L64 50" stroke="#d48a95" transform="rotate(14 53 52)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="stage">
+    <div class="book closed centered pre" id="book">
+      
+      <!-- Leaf 0 : cover / title -->
+      <div class="leaf cover-leaf">
+        <div class="face front cover">
+          <span class="tag rose abs" style="left:7cqw; top:5.5cqw; font-size:1.3cqw; transform:rotate(-3deg)">Agilité &amp; imprévus</span>
+          <div class="abs" style="left:6cqw; top:10cqw; font-family:var(--font-title); font-size:12cqw; line-height:0.85; color:#fbf6ee; transform:rotate(-3deg)">Carnet</div>
+          <div class="abs" style="left:14cqw; top:19.6cqw; font-family:var(--font-title); font-size:11cqw; line-height:0.85; color:var(--rose); transform:rotate(-3deg)">de bord</div>
+          <span class="tag white abs" style="left:7cqw; top:29.4cqw; font-size:1.4cqw; transform:rotate(2deg)">Plateforme films &amp; séries</span>
+          <figure class="polaroid abs" style="right:6cqw; top:35cqw; width:16cqw; margin:0; transform:rotate(5deg)">
+            <span class="clip" style="left:2cqw; top:-2.4cqw"></span>
+            <div class="shot" style="aspect-ratio:1">
+              <svg class="doodle" viewBox="0 0 120 120" style="width:80%; margin:10%" aria-hidden="true">
+                <path pathLength="1" class="draw" d="M18 56 L98 56 L98 102 L18 102 Z"/>
+                <path pathLength="1" class="draw" d="M18 56 L16 38 L94 28 L98 46"/>
+                <path pathLength="1" class="draw rose" d="M32 36 L40 52 M52 33 L60 50 M72 31 L80 48"/>
+                <path pathLength="1" class="draw late" d="M30 72 L86 72 M30 84 L70 84"/>
+              </svg>
+            </div>
+            <figcaption>action !</figcaption>
+          </figure>
+          <div class="ticket abs" style="left:6cqw; bottom:6cqw; transform:rotate(-2deg)">
+            <div class="main"><b>Léa Pelletan</b><span>Cours d'agilité · 16 – 30 oct. 2026</span></div>
+            <div class="stub">Admis</div>
+          </div>
+          <span class="mnote abs" style="left:8cqw; top:40cqw; color:#fbe9ec; font-size:2.6cqw">ouvre-moi →</span>
+        </div>
+        <div class="face back leather-in">
+         <div class="page alt inner-page">
+          <span class="tag ink" style="font-size:1.15cqw; transform:rotate(-2deg)">Journal de bord personnel</span>
+          <h2 style="margin:0; font-family:var(--font-title); font-weight:400; font-size:5.4cqw; line-height:calc(var(--lh) * 2.5); text-wrap:balance">Plateforme <em style="color:var(--rose-deep)">films &amp; séries</em></h2>
+          <div class="id-card">
+            <span class="tape" style="left:44%; top:-1cqw; transform:rotate(-4deg)"></span>
+            <div class="id-row"><span class="tag rose">Auteure</span><span class="hand">Léa Pelletan</span></div>
+            <div class="id-row"><span class="tag">Cours</span><span class="hand">agilité, du 16 au 30 octobre 2026</span></div>
+            <div class="id-row"><span class="tag ink">Rôle</span><span class="hand">planning &amp; communication</span></div>
+          </div>
+          <p class="mnote" style="margin:2cqw 0 1cqw; font-size:2.4cqw">Sommaire</p>
+          <ol class="toc">
+            <li><span>1</span>Rappel du projet</li>
+            <li><span>2</span>Rôle dans l'équipe</li>
+            <li><span>3</span>Les difficultés rencontrées</li>
+            <li><span>4</span>Manière de collaborer</li>
+            <li><span>5</span>Les décisions auxquelles j'ai participé</li>
+            <li><span>6</span>Les enseignements tirés de l'imprévu</li>
+            <li><span>7</span>Notes de cours</li>
+            <li><span>8</span>Définitions (rappel)</li>
+            <li><span>9</span>Lien avec le cours et la suite</li>
+          </ol>
+          <span class="folio">00</span>
+         </div>
+        </div>
+      </div>
+
+      <!-- Leaf 1 -->
+      <div class="leaf">
+        <div class="face front page">
+          <div class="sec"><span class="no">01</span><h3>Rappel du <em>projet</em></h3></div>
+          <div class="float-r">
+            <svg class="doodle" viewBox="0 0 170 150" aria-hidden="true">
+              <path pathLength="1" class="draw" d="M14 62 L96 62 L96 114 L14 114 Z"/>
+              <path pathLength="1" class="draw" d="M14 62 L12 44 L92 34 L96 52"/>
+              <path pathLength="1" class="draw rose" d="M28 42 L36 58 M48 39 L56 56 M68 37 L76 54"/>
+              <path pathLength="1" class="draw rose late" d="M141 22 c-13 0 -20 9 -20 19 c0 14 20 34 20 34 s20 -20 20 -34 c0 -10 -7 -19 -20 -19 z"/>
+              <circle pathLength="1" class="draw late" cx="141" cy="41" r="6"/>
+              <path pathLength="1" class="draw late" d="M100 92 C118 96 132 88 140 80" stroke-dasharray="0.04 0.04"/>
+              <text x="12" y="140">film</text><text x="118" y="104" class="r">lieu</text>
+            </svg>
+            <p class="mnote d1" style="margin:0.6cqw 0 0">1 seule plateforme pour tout retrouver</p>
+          </div>
+          <p>Nous sommes une <strong>équipe de trois personnes</strong>, et notre projet consiste à concevoir une plateforme qui rassemble, en un seul endroit, tous les <strong>lieux et événements</strong> liés à des films ou à des séries.</p>
+          <p>L'objectif est de permettre aux fans et aux curieux de retrouver facilement les événements et les lieux liés à leurs films et séries préférés.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.8cqw; margin-top:1.6cqw; clear:both">
+            <span class="tag rose pop d2" style="font-size:1.1cqw; transform:rotate(-2deg)">Avant-premières</span>
+            <span class="tag pop d3" style="font-size:1.1cqw; transform:rotate(1.5deg)">Expositions</span>
+            <span class="tag ink pop d4" style="font-size:1.1cqw; transform:rotate(-1deg)">Visites thématiques</span>
+          </div>
+          <p class="mnote violet d5" style="margin-top:1.6cqw; text-align:right">↑ par exemple</p>
+          <span class="folio">01</span>
+        </div>
+        <div class="face back page">
+          <div class="sec"><span class="no">02</span><h3>Rôle dans <em>l'équipe</em></h3></div>
+          <p>Au sein de l'équipe, je suis chargée de <strong>l'organisation du planning</strong> et de <strong class="v">la communication interne</strong>.</p>
+          <div class="float-l">
+            <svg class="doodle" viewBox="0 0 150 140" aria-hidden="true">
+              <rect pathLength="1" class="draw" x="10" y="20" width="120" height="100" rx="4"/>
+              <path pathLength="1" class="draw" d="M10 42 L130 42 M40 42 L40 120 M70 42 L70 120 M100 42 L100 120 M10 68 L130 68 M10 94 L130 94"/>
+              <path pathLength="1" class="draw" d="M36 12 L36 28 M104 12 L104 28"/>
+              <ellipse pathLength="1" class="draw rose late" cx="85" cy="81" rx="19" ry="14"/>
+              <text x="76" y="87" class="r">23</text>
+            </svg>
+            <p class="mnote d1" style="margin:0.4cqw 0 0">le sprint du 23/10</p>
+          </div>
+          <p>Concrètement, je <strong>fixe les échéances</strong>, je suis l'avancement des tâches de chacun et je veille à ce que les informations circulent bien entre les membres du groupe.</p>
+          <div class="flow" style="margin-top:2.4cqw">
+            <div class="sketch-box pop d2">échéances</div><span class="arrow pop d2">→</span>
+            <div class="sketch-box pop d3">suivi</div><span class="arrow pop d3">→</span>
+            <div class="sketch-box rose pop d4">relances</div>
+          </div>
+          <p class="mnote violet d5" style="margin-top:1.8cqw">→ c'est moi qui relance l'équipe !</p>
+          <span class="folio">02</span>
+        </div>
+      </div>
+
+      <!-- Leaf 2 -->
+      <div class="leaf">
+        <div class="face front page">
+          <div class="sec"><span class="no">03</span><h3>Les difficultés <em>rencontrées</em></h3></div>
+          <div class="card" style="transform:rotate(-0.6deg)">
+            <span class="tape" style="left:42%; top:-1cqw; transform:rotate(-3deg)"></span>
+            <h4><span class="tag rose" style="font-size:1.15cqw">L'absence imprévue d'un membre</span></h4>
+            <p style="margin:0">Nous organisons un <strong>sprint prévu pour le 23 octobre</strong>, avec une répartition des tâches entre nous trois. Mais un membre de l'équipe s'absente, alors qu'il a rédigé la définition des risques dans un <strong>document à part, en dehors de notre espace Notion</strong>. Nous n'avons donc pas accès à ce travail, nécessaire pour la suite. De plus, une autre tâche qui lui est attribuée ne peut pas être réalisée pendant son absence. Dans une équipe de trois, une absence prive le groupe d'un tiers de ses forces, et notre organisation du sprint n'a pas prévu cette éventualité.</p>
+          </div>
+          <p class="mnote" style="margin:1.4cqw 0 0.8cqw">ce qui se passe :</p>
+          <div class="flow tight">
+            <div class="sketch-box pop d1">sprint<br>23/10</div><span class="arrow pop d1">→</span>
+            <div class="sketch-box pop d2">membre<br>absent</div><span class="arrow pop d2">→</span>
+            <div class="sketch-box pop d3">doc hors<br>Notion</div><span class="arrow pop d3">→</span>
+            <div class="sketch-box rose pop d4">tâches<br>bloquées</div>
+          </div>
+          <span class="folio">03</span>
+        </div>
+        <div class="face back page alt">
+          <div class="card" style="transform:rotate(0.8deg); margin-top:1cqw">
+            <span class="tape" style="left:8%; top:-1cqw; transform:rotate(4deg)"></span>
+            <h4><span class="tag" style="font-size:1.15cqw">Se faire entendre par l'équipe</span></h4>
+            <p style="margin:0">En tant que responsable du planning et de la communication, il n'est pas toujours facile de faire passer mes messages et de faire respecter les échéances. Par exemple, lorsque je demande une relecture des tâches, <strong>un membre ne me répond pas pendant deux jours</strong>, ce qui retarde la validation du travail. Je dois apprendre à <strong class="v">m'affirmer et à reformuler mes demandes</strong> pour qu'elles soient prises en compte.</p>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1.1fr; gap:2cqw; align-items:center; margin-top:2.4cqw">
+            <div>
+              <svg class="doodle" viewBox="0 0 150 150" aria-hidden="true">
+                <circle pathLength="1" class="draw" cx="75" cy="78" r="52"/>
+                <path pathLength="1" class="draw rose late" d="M75 78 L75 44 M75 78 L100 92"/>
+                <path pathLength="1" class="draw" d="M75 30 L75 36 M123 78 L117 78 M75 126 L75 120 M27 78 L33 78"/>
+                <path pathLength="1" class="draw" d="M40 22 L28 34 M110 22 L122 34"/>
+              </svg>
+              <p class="mnote d2" style="margin:0; text-align:center; font-size:2.6cqw">48 h sans réponse…</p>
+            </div>
+            <div style="display:grid; gap:1cqw">
+              <div class="sketch-box rose pop d1" style="justify-self:end; font-size:1.7cqw">Tu peux relire tes tâches ?</div>
+              <div class="sketch-box pop d3" style="justify-self:start; font-size:1.9cqw">…</div>
+              <div class="sketch-box rose pop d4" style="justify-self:end; font-size:1.7cqw">Petite relance !</div>
+            </div>
+          </div>
+          <p class="mnote violet d5" style="margin-top:2.2cqw; text-align:center">leçon : des demandes claires + des échéances précises</p>
+          <span class="folio">04</span>
+        </div>
+      </div>
+
+      <!-- Leaf 3 -->
+      <div class="leaf">
+        <div class="face front page">
+          <div class="sec"><span class="no">04</span><h3>Manière de <em>collaborer</em></h3></div>
+          <p>Notre collaboration repose d'abord sur une <strong>répartition claire des tâches</strong> : chaque membre sait ce qu'il a à faire et pour quand. Je m'appuie sur le planning pour suivre l'avancement de chacun et relancer l'équipe si nécessaire.</p>
+          <p>Pour travailler ensemble, nous utilisons <strong class="v">trois outils complémentaires</strong> :</p>
+          <div class="tools">
+            <div class="tool pop d1"><span class="tape"></span><span class="tag">Notion</span><br>Pour centraliser l'organisation du projet, la répartition des tâches et les documents de travail.</div>
+            <div class="tool pop d2"><span class="tape"></span><span class="tag rose">Teams</span><br>Pour les échanges et la communication au quotidien.</div>
+            <div class="tool pop d3"><span class="tape"></span><span class="tag ink">Instagram</span><br>En dernier recours, pour joindre les membres qui ne répondent pas sur les autres canaux.</div>
+          </div>
+          <svg class="doodle" viewBox="0 0 400 60" style="margin-top:1cqw" aria-hidden="true">
+            <path pathLength="1" class="draw rose late" d="M205 8 C240 50 300 52 335 14"/>
+            <path pathLength="1" class="draw rose late" d="M322 12 L336 12 L334 27"/>
+            <text x="270" y="58" class="r" text-anchor="middle">pas de réponse ? canal suivant</text>
+          </svg>
+          <span class="folio">05</span>
+        </div>
+        <div class="face back page">
+          <div class="sec"><span class="no">05</span><h3>Les décisions <em>auxquelles j'ai participé</em></h3></div>
+          <ul class="checks">
+            <li>
+              <svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><rect pathLength="1" class="draw" x="4" y="6" width="30" height="30"/><path pathLength="1" class="draw rose late" d="M10 20 L18 29 L38 2"/></svg>
+              <p style="margin:0"><strong>La répartition des tâches</strong> : je contribue à définir qui fait quoi, en tenant compte des compétences et des disponibilités de chacun.</p>
+            </li>
+            <li>
+              <svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><rect pathLength="1" class="draw" x="4" y="6" width="30" height="30"/><path pathLength="1" class="draw rose late" d="M10 20 L18 29 L38 2"/></svg>
+              <p style="margin:0"><strong>La validation des tâches</strong> : je participe à la vérification du travail rendu avant de le considérer comme terminé, afin de garantir la cohérence de l'ensemble.</p>
+            </li>
+          </ul>
+          <p class="mnote" style="margin:2.6cqw 0 1cqw">le cycle d'une tâche :</p>
+          <div class="flow">
+            <div class="sketch-box rose pop d1">je répartis</div><span class="arrow pop d1">→</span>
+            <div class="sketch-box pop d2">l'équipe réalise</div><span class="arrow pop d2">→</span>
+            <div class="sketch-box rose pop d3">je valide</div>
+          </div>
+          <figure class="polaroid pop d4 team-pola" style="width:21.5cqw; margin:1.2cqw 0 0 auto; transform:rotate(3deg); position:relative">
+            <span class="clip" style="right:2.4cqw; top:-2.4cqw"></span>
+            <div class="shot" style="aspect-ratio:3/2">
+              <svg viewBox="0 0 300 200" style="display:block; width:100%; height:100%" role="img" aria-label="Croquis en noir et blanc de l'équipe : trois amis en voiture, selfie pris à bout de bras">
+                <defs>
+                  <pattern id="ht-dark" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#d9d4cc"/><circle cx="2.5" cy="2.5" r="1.9" fill="#1d1a22"/></pattern>
+                  <pattern id="ht-mid" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#ece8e0"/><circle cx="2.5" cy="2.5" r="1.2" fill="#1d1a22"/></pattern>
+                  <pattern id="ht-light" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f7f4ee"/><circle cx="2.5" cy="2.5" r="0.7" fill="#1d1a22"/></pattern>
+                  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="6" height="6" fill="#f4f1ea"/><path d="M0 0 L0 6" stroke="#1d1a22" stroke-width="1.1"/></pattern>
+                </defs>
+                <g stroke="#1d1a22" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                  <rect x="0" y="0" width="300" height="200" style="fill:url(#ht-mid)" stroke="none"/>
+                  <path d="M0 0 L92 0 L76 78 L0 92 Z" style="fill:#f7f4ee"/>
+                  <rect x="124" y="8" width="74" height="40" rx="6" style="fill:#f7f4ee"/>
+                  <path d="M214 0 L300 0 L300 36 L226 44 Z" style="fill:#f7f4ee"/>
+                  <path d="M10 70 Q30 60 60 64 M150 26 Q170 18 190 30" stroke-width="1" fill="none"/>
+                  <path d="M92 44 Q96 24 114 26 L130 28 Q140 32 138 52 L134 200 L98 200 Z" style="fill:url(#ht-dark)"/>
+                  <path d="M232 34 Q236 14 256 14 L278 16 Q290 20 290 40 L292 120 L242 140 Z" style="fill:url(#ht-dark)"/>
+
+                  <!-- back passenger -->
+                  <path d="M146 200 L150 130 Q178 116 206 130 L212 200 Z" style="fill:#fbf9f4"/>
+                  <path d="M156 152 L200 152" stroke-width="3"/>
+                  <path d="M170 116 L170 128 L186 128 L186 116" style="fill:#fbf9f4"/>
+                  <ellipse cx="178" cy="94" rx="15" ry="18" style="fill:#fbf9f4"/>
+                  <path d="M161 90 Q158 64 179 62 Q199 62 196 88 Q191 76 179 78 Q168 76 161 90 Z" style="fill:#1d1a22"/>
+                  <path d="M164 89 h12 v6 q-6 4 -12 0 Z M180 89 h12 v6 q-6 4 -12 0 Z" style="fill:#1d1a22"/>
+                  <path d="M176 91 L180 91 M173 104 Q178 102 183 104 M175 109 L181 109" fill="none"/>
+                  <path d="M204 128 L162 200" stroke-width="5"/>
+
+                  <!-- front left -->
+                  <path d="M30 132 Q28 40 40 36 Q62 22 84 36 Q96 44 94 70 L98 140 Q80 126 62 124 Q44 124 30 132 Z" style="fill:#1d1a22"/>
+                  <path d="M0 200 L0 146 Q30 122 62 126 Q98 128 108 156 L112 200 Z" style="fill:url(#ht-light)"/>
+                  <g stroke-width="1.4" fill="none">
+                    <path d="M14 168 q6 -10 12 0 q-6 6 -12 0 Z"/><path d="M50 150 q6 -10 12 0 q-6 6 -12 0 Z"/><path d="M80 174 q6 -10 12 0 q-6 6 -12 0 Z"/><path d="M34 188 q6 -10 12 0 q-6 6 -12 0 Z"/><path d="M92 146 q4 -8 8 0 Z"/><path d="M60 182 q5 -8 10 0 Z"/>
+                  </g>
+                  <path d="M54 108 L54 124 L70 124 L70 108" style="fill:#fbf9f4"/>
+                  <ellipse cx="62" cy="80" rx="21" ry="26" style="fill:#fbf9f4"/>
+                  <path d="M42 70 Q46 52 62 52 Q78 52 82 70 Q74 60 62 60 Q50 60 42 70 Z" style="fill:#1d1a22"/>
+                  <ellipse cx="50" cy="46" rx="11" ry="6" style="fill:#1d1a22"/>
+                  <ellipse cx="74" cy="46" rx="11" ry="6" style="fill:#1d1a22"/>
+                  <path d="M52 78 q3 -3 6 0 M66 78 q3 -3 6 0 M61 84 L60 90 L63 90" fill="none"/>
+                  <ellipse cx="62" cy="97" rx="5" ry="3.6" style="fill:url(#ht-dark)"/>
+                  <circle cx="41" cy="88" r="4" fill="none"/>
+                  <path d="M92 134 L46 200" stroke-width="5"/>
+
+                  <!-- front right, taking the selfie -->
+                  <ellipse cx="236" cy="168" rx="48" ry="26" style="fill:#fbf9f4"/>
+                  <path d="M194 200 L196 160 Q204 156 210 162 Q236 172 262 162 Q268 158 274 160 L280 200 Z" style="fill:url(#ht-dark)"/>
+                  <path d="M204 160 L208 140 M268 160 L264 140" stroke-width="4"/>
+                  <path d="M226 118 L226 134 L246 134 L246 118" style="fill:#fbf9f4"/>
+                  <path d="M224 140 Q236 150 248 140" stroke-width="1" fill="none"/>
+                  <path d="M236 148 L236 156 M233 151 L239 151" stroke-width="1.6"/>
+                  <ellipse cx="236" cy="92" rx="22" ry="27" style="fill:#fbf9f4"/>
+                  <path d="M212 92 Q208 56 236 56 Q264 56 262 88 Q258 72 246 72 Q240 66 228 70 Q218 74 212 92 Z" style="fill:url(#hatch)"/>
+                  <path d="M226 86 q3 -3 6 0 M240 86 q3 -3 6 0 M235 92 L234 98 L237 98" fill="none"/>
+                  <ellipse cx="236" cy="106" rx="5.5" ry="4" style="fill:url(#ht-dark)"/>
+                  <circle cx="213" cy="102" r="5" fill="none"/>
+                  <circle cx="259" cy="102" r="5" fill="none"/>
+                  <path d="M278 146 L222 200" stroke-width="5"/>
+                  <!-- arm stretched toward the camera -->
+                  <path d="M256 146 Q276 128 300 128 L300 196 Q282 190 268 184 Q256 168 256 146 Z" style="fill:#fbf9f4" stroke-width="2.2"/>
+                  <path d="M266 176 Q284 170 300 172" stroke-width="1" fill="none"/>
+                  <path d="M262 150 Q270 142 282 138" stroke-width="1" fill="none"/>
+                  <path d="M270 184 Q286 188 300 196 L300 186 Q284 180 270 178 Z" style="fill:url(#hatch)" stroke="none"/>
+                  <!-- rock hand -->
+                  <rect x="176" y="150" width="7" height="24" rx="3.5" style="fill:#fbf9f4"/>
+                  <rect x="196" y="156" width="7" height="20" rx="3.5" style="fill:#fbf9f4"/>
+                  <path d="M174 170 Q172 192 190 194 Q206 192 205 172 Z" style="fill:#fbf9f4"/>
+                  <path d="M184 176 L196 176 M184 182 L196 182" fill="none"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption>la team</figcaption>
+          </figure>
+          <span class="folio">06</span>
+        </div>
+      </div>
+
+      <!-- Leaf 4 -->
+      <div class="leaf">
+        <div class="face front page">
+          <div class="sec"><span class="no">06</span><h3>Les enseignements <em>tirés de l'imprévu</em></h3></div>
+          <p style="font-size:1.42cqw">Ce projet connaît plusieurs imprévus : l'absence d'un membre, des coéquipiers qui ne répondent pas toujours aux messages, et la difficulté à me faire entendre. Chacun m'apprend quelque chose sur le travail en équipe :</p>
+          <ol class="lessons">
+            <li><span class="n">1</span><b>Réagir vite face au blocage</b><p>Nous contactons le membre absent pour qu'il nous partage son document sur les risques, nous continuons d'avancer sur les autres tâches, et la personne la plus avancée reprend la tâche qu'il ne peut pas faire. Cette réorganisation nous <strong>évite de prendre du retard</strong>.</p></li>
+            <li><span class="n">2</span><b>Anticiper</b><p>Lors de la préparation d'un sprint, prévoir dès le départ <strong>qui reprend une tâche si un membre est absent</strong>, pour ne pas rester bloqués comme lors du sprint du 23 octobre.</p></li>
+            <li><span class="n">3</span><b>S'adapter</b><p>Quand nous n'avons plus accès au document sur les risques, nous changeons l'ordre des tâches pour avancer sur celles qui n'en dépendent pas.</p></li>
+          </ol>
+          <span class="folio">07</span>
+        </div>
+        <div class="face back page">
+          <ol class="lessons" style="margin-top:0.6cqw">
+            <li><span class="n">4</span><b>Communiquer avec son équipe</b><p>C'est le point le plus important. Une <strong>communication régulière</strong> permet de repérer les problèmes plus tôt et de rester coordonnés.</p></li>
+            <li><span class="n">5</span><b>Se mettre vraiment d'accord sur les règles de travail</b><p>Nous avons déjà un espace Notion partagé, mais tout le monde ne l'utilise pas de la même façon. <strong>Avoir un outil commun ne suffit pas</strong> : il faut s'accorder clairement, dès le départ, sur la manière de l'utiliser (où déposer son travail, comment nommer les documents…) et vérifier que chacun respecte ces règles.</p></li>
+            <li><span class="n">6</span><b>Prévoir plusieurs canaux de communication</b><p>Quand certains membres ne répondent pas sur Teams, le groupe Instagram nous permet de les joindre. <strong class="v">Un canal de secours</strong> évite de perdre du temps à attendre une réponse.</p></li>
+          </ol>
+          <div style="display:flex; align-items:center; gap:1.2cqw; margin-top:2.4cqw">
+            <svg class="doodle" viewBox="0 0 100 60" style="width:7cqw" aria-hidden="true">
+              <path pathLength="1" class="draw rose" d="M50 4 L58 22 L78 22 L62 34 L68 54 L50 42 L32 54 L38 34 L22 22 L42 22 Z"/>
+            </svg>
+            <p class="mnote d1" style="margin:0">n°4 : pour moi, le point le plus important</p>
+          </div>
+          <span class="folio">08</span>
+        </div>
+      </div>
+
+      <!-- Leaf 5 -->
+      <div class="leaf">
+        <div class="face front page alt">
+          <ol class="lessons" start="7" style="margin-top:0.6cqw">
+            <li><span class="n">7</span><b>S'affirmer dans son rôle</b><p>Pour être écoutée, j'apprends à formuler des <strong>demandes claires, avec des échéances précises</strong>, et à relancer sans hésiter quand c'est nécessaire.</p></li>
+          </ol>
+          <div class="torn" style="margin:3cqw -1.4cqw 0 -0.6cqw; transform:rotate(-1.6deg)">
+            <div class="fiber"></div>
+            <div class="sheet">
+              <span class="tag rose" style="font-size:1.1cqw; transform:rotate(-2deg); position:absolute; left:4.6cqw; top:1.2cqw">Ce que je retiens</span>
+              <p class="hand-quote" style="padding-top:1.4cqw">Une bonne organisation ne se limite pas à un planning&nbsp;: elle passe aussi par <em>des outils communs</em> et <em>une communication continue.</em></p>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; align-items:flex-start; gap:0.6cqw; margin-top:0.6cqw; margin-right:3cqw">
+            <svg class="doodle" viewBox="0 0 90 70" style="width:6.5cqw" aria-hidden="true"><path pathLength="1" class="draw" d="M84 58 C60 58 34 46 22 12 M10 24 L21 10 L33 22"/></svg>
+            <p class="mnote violet d2" style="margin:3.2cqw 0 0">ma phrase clé</p>
+          </div>
+          <span class="folio">09</span>
+        </div>
+        <div class="face back page">
+          <div class="sec"><span class="no">07</span><h3>Notes <em>de cours</em></h3></div>
+          <ul class="cnotes">
+            <li>L'agilité découpe un projet en petites étapes courtes (<strong>les sprints</strong>) pour s'adapter au fur et à mesure.</li>
+            <li>On livre régulièrement quelque chose de concret plutôt que tout à la fin.</li>
+            <li>La <strong class="v">rétrospective</strong> sert à améliorer la façon de travailler, pas seulement le produit.</li>
+          </ul>
+          <p class="mnote" style="margin:1.4cqw 0 0.4cqw">la boucle d'un sprint :</p>
+          <svg class="doodle" viewBox="0 0 420 262" style="width:84%; margin:0 auto" aria-hidden="true">
+            <g>
+              <path pathLength="1" class="draw" d="M210 54 C300 54 350 96 350 140 C350 190 292 226 210 226 C128 226 70 190 70 140 C70 96 120 54 210 54"/>
+              <path pathLength="1" class="draw late" d="M256 46 L272 56 L256 66"/>
+              <path pathLength="1" class="draw late" d="M166 216 L150 226 L166 236"/>
+            </g>
+            <text x="210" y="36" text-anchor="middle">planifier</text>
+            <text x="362" y="146">réaliser</text>
+            <text x="210" y="256" text-anchor="middle">livrer</text>
+            <text x="58" y="146" text-anchor="end" class="r">rétro</text>
+            <text x="210" y="146" text-anchor="middle" class="r" style="font-size:22px">1 sprint</text>
+          </svg>
+          <p class="mnote violet d3" style="margin-top:1cqw; text-align:right">→ et on recommence !</p>
+          <span class="folio">10</span>
+        </div>
+      </div>
+
+      <!-- Leaf 6 : définitions -->
+      <div class="leaf">
+        <div class="face front page">
+          <div class="sec"><span class="no">08</span><h3>Définitions <em>(rappel)</em></h3></div>
+          <p class="def"><span class="tag">Agilité</span>Approche de gestion de projet qui avance par cycles courts, avec des ajustements réguliers selon les retours.</p>
+          <p class="def" style="margin-bottom:0.2cqw"><span class="tag rose">Manifeste agile</span>Texte de 2001 qui fixe 4 valeurs :</p>
+          <ol class="manif">
+            <li><span class="n">1</span>les individus et leurs interactions <em>plutôt que</em> les processus et les outils</li>
+            <li><span class="n">2</span>un logiciel qui fonctionne <em>plutôt qu'</em>une documentation exhaustive</li>
+            <li><span class="n">3</span>la collaboration avec le client <em>plutôt que</em> la négociation contractuelle</li>
+            <li><span class="n">4</span>l'adaptation au changement <em>plutôt que</em> le suivi d'un plan</li>
+          </ol>
+          <p class="def"><span class="tag ink">Scrum</span>Méthode agile organisée en sprints, avec trois rôles : <strong>Product Owner</strong>, <strong>Scrum Master</strong> et équipe de développement.</p>
+          <span class="folio">11</span>
+        </div>
+        <div class="face back page alt">
+          <p class="def"><span class="tag">Sprint</span>Période courte (souvent 1 à 4 semaines) pendant laquelle l'équipe réalise un ensemble de tâches définies à l'avance.</p>
+          <p class="def"><span class="tag rose">Backlog</span>Liste priorisée de tout ce qu'il reste à faire sur le produit.</p>
+          <p class="def"><span class="tag ink">User story</span>Besoin formulé du point de vue de l'utilisateur, par exemple : <strong>« En tant que fan, je veux trouver les lieux de tournage d'une série pour pouvoir les visiter. »</strong></p>
+          <p class="def"><span class="tag">Rétrospective</span>Réunion en fin de sprint pour analyser ce qui a bien marché et ce qu'il faut améliorer.</p>
+          <div style="display:grid; grid-template-columns: 1fr 1.3fr; gap:2cqw; align-items:center; margin-top:1.4cqw">
+            <svg class="doodle" viewBox="0 0 160 130" aria-hidden="true">
+              <rect pathLength="1" class="draw" x="20" y="14" width="120" height="26" rx="3"/>
+              <rect pathLength="1" class="draw" x="20" y="50" width="120" height="26" rx="3"/>
+              <rect pathLength="1" class="draw rose late" x="20" y="86" width="120" height="26" rx="3"/>
+              <path pathLength="1" class="draw late" d="M32 27 L110 27 M32 63 L96 63 M32 99 L104 99"/>
+              <path pathLength="1" class="draw rose late" d="M6 18 L6 108 M0 98 L6 110 L12 98"/>
+            </svg>
+            <p class="mnote d2" style="margin:0">un backlog : le plus important en haut, on descend sprint après sprint</p>
+          </div>
+          <span class="folio">12</span>
+        </div>
+      </div>
+
+      <!-- Leaf 7 -->
+      <div class="leaf">
+        <div class="face front page">
+          <div class="sec"><span class="no">09</span><h3>Lien avec le cours <em>et la suite</em></h3></div>
+          <p>Avec du recul, je remarque que la tâche bloquée est justement <strong>la définition des risques</strong>, alors que nous n'avons pas identifié le risque le plus concret pour notre équipe : l'absence d'un membre.</p>
+          <p>Pour les prochains projets, j'appliquerai l'analyse des risques à l'équipe elle-même (absence, retard, documents dispersés), avec une solution prévue pour chacun.</p>
+          <p>Notre manière de réagir rejoint aussi une valeur de l'agilité : <strong class="v">s'adapter au changement plutôt que suivre le plan à la lettre</strong>.</p>
+          <div class="float-r charte" style="width:38%; margin-top:0">
+            <div class="card" style="transform:rotate(3deg); padding:1.2cqw; text-align:left">
+              <span class="tape" style="left:30%; top:-1cqw; width:5cqw"></span>
+              <span class="tag" style="font-size:1cqw">Charte d'équipe</span>
+              <div class="mnote violet" style="font-size:1.75cqw; transform:none; margin-top:0.8cqw; line-height:1.15">□ où déposer son travail<br>□ délai de réponse<br>□ canal à utiliser</div>
+            </div>
+          </div>
+          <p>Enfin, pour éviter les malentendus, je proposerai, dès le début de mes prochains projets en équipe, une <strong>charte d'équipe</strong> qui fixe nos règles communes, puisque pendant ce projet elle a été fixée « trop tard ».</p>
+          <span class="folio">13</span>
+        </div>
+        <div class="face back page alt" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center">
+          <span class="tag ink fin-tag" style="font-size:1.2cqw; transform:rotate(-2deg)">Fin du carnet</span>
+          <p class="fin-title" style="font-family:var(--font-title); font-size:7.4cqw; line-height:1; margin:1.6cqw 0 0">Merci de <em class="t">m'avoir lue</em></p>
+          <span class="signature" style="margin-top:1.2cqw">Léa</span>
+          <div class="ticket" style="margin-top:3.2cqw; transform:rotate(2deg); text-align:left">
+            <div class="main"><b>Agilité &amp; imprévus</b><span>16 – 30 octobre 2026</span></div>
+            <div class="stub">Fin</div>
+          </div>
+          <p class="ai-note" style="margin-top:auto; max-width:80%">Note : j'utilise une IA (Claude) pour la relecture, la correction des fautes d'orthographe et la mise en page de ce document.</p>
+          <span class="folio">14</span>
+        </div>
+      </div>
+
+      <!-- Leaf 8 : back cover -->
+      <div class="leaf">
+        <div class="face front cover blank" aria-hidden="true"></div>
+        <div class="face back inside-cover blank"></div>
+      </div>
+
+      <div class="rings" aria-hidden="true">
+        <div class="rail"></div>
+        <div class="ring" style="top:13%"></div><div class="ring" style="top:21%"></div><div class="ring" style="top:29%"></div>
+        <div class="ring" style="top:71%"></div><div class="ring" style="top:79%"></div><div class="ring" style="top:87%"></div>
+      </div>
+      <div class="strap" aria-hidden="true"></div>
+      <button class="zone prev" id="zonePrev" tabindex="-1" aria-hidden="true"></button>
+      <button class="zone next" id="zoneNext" tabindex="-1" aria-hidden="true"></button>
+    </div>
+  </div>
+
+  <div class="controls" role="group" aria-label="Navigation du carnet">
+    <button id="prev" type="button">← Précédent</button>
+    <span class="counter" id="counter" aria-live="polite" title="Clique sur une page ou utilise les flèches du clavier">Couverture</span>
+    <button id="next" type="button">Suivant →</button>
+    <button id="replay" type="button" title="Rejouer l'ouverture du carnet" aria-label="Rejouer l'ouverture du carnet">↺</button>
+  </div>
+
+  <div class="dated" role="list" aria-label="Chronologie du cours">
+    <article class="entry e1" role="listitem"><time datetime="2026-10-16">16/10</time><b>Lancement</b><p>Découverte de l'agilité et du projet. On forme l'équipe : je prends le planning et la com !</p></article>
+    <article class="entry e2" role="listitem"><time datetime="2026-10-23">23/10</time><b>Sprint 1</b><p>Un membre absent → la définition des risques est bloquée. On réorganise les tâches.</p></article>
+    <article class="entry e3" role="listitem"><time datetime="2026-10-30">30/10</time><b>Fin du cours</b><p>Rétrospective sur notre organisation pour une prochaine matière.</p></article>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var book = document.getElementById('book');
+    var leaves = Array.prototype.slice.call(book.querySelectorAll('.leaf'));
+    var counter = document.getElementById('counter');
+    var prev = document.getElementById('prev');
+    var next = document.getElementById('next');
+    var max = leaves.length - 1;
+    var state = 0;
+    var mobile = window.matchMedia('(max-width: 760px)');
+    var activeTimer;
+
+    function label(s) {
+      if (s === 0) return 'Couverture';
+      if (s === 1) return 'Sommaire · page 1';
+      if (s === max) return 'Page 14 · fin';
+      return 'Pages ' + (2 * s - 2) + ' – ' + (2 * s - 1);
+    }
+    var leaveTimer;
+    function setActive() {
+      clearTimeout(activeTimer);
+      clearTimeout(leaveTimer);
+      var faces = Array.prototype.slice.call(book.querySelectorAll('.face'));
+      if (mobile.matches) { book.classList.remove('anim-ready'); faces.forEach(function (f) { f.classList.add('active'); }); return; }
+      book.classList.add('anim-ready');
+      var right = leaves[state] && leaves[state].querySelector('.front');
+      var left = state > 0 && leaves[state - 1].querySelector('.back');
+      var targets = [right, left].filter(Boolean);
+      /* new pages draw their notes once the turn is under way; pages that stay in view are left alone */
+      activeTimer = setTimeout(function () { targets.forEach(function (f) { f.classList.add('active'); }); }, 450);
+      /* pages that left the view are reset only once they are fully covered */
+      leaveTimer = setTimeout(function () {
+        faces.forEach(function (f) { if (targets.indexOf(f) === -1) f.classList.remove('active'); });
+      }, 1300);
+    }
+    function setZ() {
+      leaves.forEach(function (leaf, i) {
+        if (leaf.classList.contains('turning')) return;
+        leaf.style.zIndex = i < state ? 10 + i : 40 - i;
+      });
+    }
+    function render(changed) {
+      book.classList.toggle('closed', state === 0);
+      leaves.forEach(function (leaf, i) {
+        var flipped = i < state;
+        if (changed && leaf.classList.contains('flipped') !== flipped) {
+          leaf.classList.add('turning');
+          leaf.style.zIndex = 50;
+          setTimeout(function () { leaf.classList.remove('turning'); setZ(); }, 1750);
+        }
+        leaf.classList.toggle('flipped', flipped);
+      });
+      if (!changed) setZ();
+      counter.textContent = label(state);
+      prev.disabled = state === 0;
+      next.disabled = state === max;
+      setActive();
+    }
+    function go(delta) {
+      leaves[0].classList.remove('peek');
+      if (introRunning) { finishIntro(); return; }
+      var s = Math.max(0, Math.min(max, state + delta));
+      if (s === state) return;
+      state = s;
+      render(true);
+    }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    document.getElementById('zoneNext').addEventListener('click', function () { go(1); });
+    document.getElementById('zonePrev').addEventListener('click', function () { go(-1); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    });
+    if (mobile.addEventListener) mobile.addEventListener('change', setActive);
+
+    /* Keep every text block on the notebook's ruled lines */
+    function snap() {
+      book.querySelectorAll('.page').forEach(function (page) {
+        var cs = getComputedStyle(page);
+        var lh = parseFloat(cs.lineHeight);
+        var pt = parseFloat(cs.paddingTop);
+        if (!lh || !isFinite(lh)) return;
+        var items = [];
+        var collect = function (parent) {
+          Array.prototype.forEach.call(parent.children, function (el) {
+            var st = getComputedStyle(el);
+            if (st.position === 'absolute' || st.float !== 'none' || el.classList.contains('folio')) return;
+            items.push(el);
+            if (el.classList.contains('lessons') || el.classList.contains('checks') || el.classList.contains('toc')) collect(el);
+          });
+        };
+        collect(page);
+        items.forEach(function (el) { el.style.marginTop = ''; });
+        var pr = page.getBoundingClientRect();
+        var scale = page.offsetHeight ? pr.height / page.offsetHeight : 1;
+        if (!scale || scale < 0.5) scale = 1;
+        items.forEach(function (el) {
+          var top = (el.getBoundingClientRect().top - page.getBoundingClientRect().top) / scale - parseFloat(getComputedStyle(page).borderTopWidth || 0);
+          var rem = (top - pt) % lh;
+          if (rem < 0) rem += lh;
+          if (rem > 0.5 && lh - rem > 0.5) {
+            var base = parseFloat(getComputedStyle(el).marginTop) || 0;
+            el.style.marginTop = (base + lh - rem) + 'px';
+          }
+        });
+      });
+    }
+    var snapTimer;
+    function snapSoon() { clearTimeout(snapTimer); snapTimer = setTimeout(snap, 80); }
+    window.addEventListener('resize', snapSoon);
+    if (mobile.addEventListener) mobile.addEventListener('change', snapSoon);
+    snap();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
+    window.addEventListener('load', snap);
+
+    render(false);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var introRunning = false;
+    function finishIntro() {
+      if (!introRunning) return;
+      introRunning = false;
+      book.classList.add('no-anim');
+      state = Math.max(state, 1); render(false);
+      book.classList.remove('intro');
+      void book.offsetWidth;
+      book.classList.remove('no-anim');
+    }
+    function cancelIntro() {
+      if (!introRunning) return;
+      introRunning = false;
+      book.classList.remove('intro');
+    }
+    leaves[0].addEventListener('animationend', function (e) { if (e.animationName === 'cover-open') finishIntro(); });
+    function playIntro() {
+      introRunning = false;
+      leaves[0].classList.remove('peek');
+      book.classList.add('no-anim');
+      state = 0; render(false);
+      book.classList.remove('intro', 'pre');
+      void book.offsetWidth;
+      book.classList.remove('no-anim');
+      if (reduce || mobile.matches) { state = 1; render(false); return; }
+      /* the closed book slides onto the desk, rests so the cover can be read, then the cover opens (pure CSS) */
+      introRunning = true;
+      book.classList.add('intro');
+      /* safety net if the animation end event never arrives */
+      setTimeout(function () { if (introRunning) finishIntro(); }, 4200);
+    }
+    var started = false;
+    function start() { if (started) return; started = true; playIntro(); }
+    function tryStart() {
+      if (started) return;
+      if (document.visibilityState === 'hidden') return;
+      start();
+    }
+    document.addEventListener('visibilitychange', tryStart);
+    window.addEventListener('focus', tryStart);
+    window.addEventListener('pointermove', start, { once: true });
+    window.addEventListener('pointerdown', start, { once: true });
+    window.addEventListener('keydown', start, { once: true });
+    if (document.readyState === 'complete') tryStart(); else window.addEventListener('load', tryStart);
+    setTimeout(start, 1200);
+    document.getElementById('replay').addEventListener('click', playIntro);
+  })();
+</script>
+
+</body>
+</html>
