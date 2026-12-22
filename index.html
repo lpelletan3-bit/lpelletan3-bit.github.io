@@ -308,7 +308,7 @@ body.pnl .nav{top:0;right:0;left:0;padding:22px 24px 10px;justify-content:flex-e
  </div>
  <div class="roll" style="--n:4"><div class="sticky"><p class="lbl">Ce que je fais :</p><div class="win"><div class="track"><span>Charte graphique</span><span>Affiches</span><span>UI/UX</span><span>Création de contenu</span></div></div></div></div>
  <h2 class="sec">Les outils que j'utilise</h2>
- <ul class="tools"><li><b>Photoshop</b><span>Retouche photo et affiches style poster</span></li><li><b>Illustrator</b><span>Logos, illustrations et affiches</span></li><li><b>Figma</b><span>Maquettes UI/UX, prototypes cliquables et affiches</span></li><li><b>IA générative</b><span>Création et retouche d'images</span></li><li><b>Notion / Trello</b><span>Organisation et carnets de bord</span></li><li><b>WordPress</b><span>Sites web</span></li><li><b>Canva</b><span>Contenus pour les réseaux sociaux et présentations</span></li><li><b>Meta</b><span>Publication et suivi sur Facebook et Instagram</span></li><li><b>Edits</b><span>Montage vidéo</span></li><li><b>CapCut</b><span>Montage vidéo</span></li></ul>
+ <ul class="tools"><li><b>Photoshop</b><span>Retouche photo et affiches style poster</span></li><li><b>Illustrator</b><span>Logos, illustrations et affiches</span></li><li><b>Figma</b><span>Maquettes UI/UX, prototypes cliquables et affiches</span></li><li><b>IA générative</b><span>Création et retouche d'images</span></li><li><b>Notion / Trello</b><span>Organisation et carnets de bord</span></li><li><b>Canva</b><span>Contenus pour les réseaux sociaux et présentations</span></li><li><b>Meta</b><span>Publication et suivi sur Facebook et Instagram</span></li><li><b>Edits</b><span>Montage vidéo</span></li><li><b>CapCut</b><span>Montage vidéo</span></li></ul>
  <h2 class="sec">Parcours</h2>
  <ol class="tl"><li><span class="y">2026</span><b>Assistante communication en alternance</b><span class="m">E.Leclerc Bordeaux-Chartrons</span><span class="k">Expérience</span></li><li><span class="y">2025 – 2028</span><b>Bachelor Création &amp; Design digital</b><span class="m">Ynov Bordeaux</span><span class="k">Formation</span></li><li><span class="y">2024 – 2025</span><b>Vente et réseaux sociaux en autonomie</b><span class="m">Kélysea</span><span class="k">Expérience</span></li><li><span class="y">2022 – 2023</span><b>BTS Économie sociale et familiale</b><span class="m">Lycée Dick Ukeiwe, Nouméa</span><span class="k">Formation</span></li><li><span class="y">2020</span><b>Baccalauréat ST2S</b><span class="m">Lycée Dick Ukeiwe, Nouméa</span><span class="k">Formation</span></li></ol>
  <div class="cvend">
@@ -316,7 +316,7 @@ body.pnl .nav{top:0;right:0;left:0;padding:22px 24px 10px;justify-content:flex-e
    <p class="cvbig2 up">Mon parcours<br>en une page.</p>
    <p class="up cvsub">Formation, expériences, compétences et contact, à garder sous la main.</p>
    <div class="up cvbtns"><a class="btn" id="cvdl" href="cv-lea-pelletan.pdf" download="CV-Lea-Pelletan.pdf">Télécharger le CV (PDF) ↓</a><button type="button" class="btn ghost" id="cvopen2">Voir en grand</button></div></div>
-  <button type="button" class="cvthumb up" id="cvopen" aria-label="Agrandir le CV"><img src="img/cv-2026.jpg?v=5" alt="CV de Léa Pelletan" loading="lazy"></button>
+  <button type="button" class="cvthumb up" id="cvopen" aria-label="Agrandir le CV"><img src="img/cv-2026.jpg?v=6" alt="CV de Léa Pelletan" loading="lazy"></button>
  </div>
 </section>
 
@@ -551,7 +551,7 @@ $("#pjpage").addEventListener("click",e=>{if(e.target.id!=="fs")return;const em=
 let cvBlob=null;fetch("cv-lea-pelletan.pdf").then(r=>r.ok?r.blob():null).then(b=>cvBlob=b).catch(()=>{});
 let dl=null;if(window.claude&&window.claude.use){window.claude.use("downloads").then(n=>dl=n).catch(()=>{})}
 $("#cvdl").addEventListener("click",async e=>{if(!dl)return;e.preventDefault();try{const b=cvBlob||await (await fetch("cv-lea-pelletan.pdf")).blob();await dl.save({filename:"CV-Lea-Pelletan.pdf",data:b})}catch(err){console.warn("download",err)}});
-$("#cvopen").onclick=()=>{const d=document.createElement("div");d.className="cvbig";d.innerHTML='<img src="img/cv-2026.jpg?v=5" alt="CV de Léa Pelletan">';d.onclick=()=>d.remove();document.body.appendChild(d)};
+$("#cvopen").onclick=()=>{const d=document.createElement("div");d.className="cvbig";d.innerHTML='<img src="img/cv-2026.jpg?v=6" alt="CV de Léa Pelletan">';d.onclick=()=>d.remove();document.body.appendChild(d)};
 const closeAll=()=>{document.querySelectorAll("video").forEach(v=>v.pause());setTimeout(()=>{if(!$("#proj").classList.contains("open"))$("#pjpage").innerHTML=""},700);const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;document.querySelectorAll(".panel.open:not(.out)").forEach(p=>{p.classList.add("out");clearTimeout(p._t);p._t=setTimeout(()=>{p.classList.add("snap");p.classList.remove("open","out","top");requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove("snap")))},rm?0:720)});setNav("");if(location.hash)history.replaceState(null,"",location.pathname+location.search);if(last&&last.focus)last.focus();last=null};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
 document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();const g=a.dataset.go;if(g==="travaux"){closeAll();setMode("orbit");return}last=a;show(g==="about"?"#about":"#contact")});
