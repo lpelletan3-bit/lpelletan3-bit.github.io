@@ -447,7 +447,7 @@
     .book::before, .rings, .zone, .controls, .keys, .blank, .strap { display: none; }
     .leaf, .leaf.flipped { position: static; width: auto; height: auto; transform: none; display: contents; }
     .face, .face.back { position: relative; transform: none; inset: auto; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 22px rgba(30, 15, 5, 0.35); }
-    .face.cover { min-height: 150cqw; }
+    .face.cover { min-height: min(150cqw, calc(100vh - 60px)); }
     .front.page, .back.page, .inner-page { padding: var(--pt) 6cqw 10cqw 9cqw; }
     .cover-leaf .face { inset: auto; }
     .leather-in { background: none; box-shadow: 0 10px 22px rgba(30, 15, 5, 0.35); }
