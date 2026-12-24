@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224112349">
+<meta name="build" content="20261224112840">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -662,7 +662,9 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
  const push=d=>{if(Date.now()<lock||!pr.classList.contains("open"))return;if(!atEnd()){since=0;reset();return}if(!since)since=Date.now();if(Date.now()-since<250)return;acc+=d;prog(acc/TH);clearTimeout(idle);idle=setTimeout(()=>{if(acc<TH)reset()},700);if(acc>=TH)go()};
  // pendant et juste après le passage, on ignore l'élan du trackpad pour rester en haut du projet suivant
  const held=e=>{if(Date.now()<hold){e.preventDefault();e.stopImmediatePropagation();hold=Math.min(holdMax,Math.max(hold,Date.now()+220));return true}};
- pr.addEventListener("wheel",held,{passive:false,capture:true});pr.addEventListener("touchmove",held,{passive:false,capture:true});
+ pr.addEventListener("wheel",held,{passive:false,capture:true});
+ // Safari : la molette ne fait pas défiler la page quand la souris est sur une vidéo avec ses contrôles, on fait défiler nous-mêmes
+ pr.addEventListener("wheel",e=>{if(e.defaultPrevented||!e.target.closest||!e.target.closest("#pjpage video"))return;e.preventDefault();pr.scrollTop+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?pr.clientHeight:1)},{passive:false});pr.addEventListener("touchmove",held,{passive:false,capture:true});
  pr.addEventListener("wheel",e=>{if(e.deltaY>0)push(e.deltaY);else if(Date.now()>lock){since=0;reset()}},{passive:true});
  pr.addEventListener("touchstart",e=>{ty=e.touches[0].clientY;acc=0},{passive:true});
  pr.addEventListener("touchmove",e=>{if(ty==null)return;const y=e.touches[0].clientY,d=ty-y;ty=y;if(d>0)push(d*2.2)},{passive:true});
