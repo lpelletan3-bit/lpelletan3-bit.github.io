@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224111039">
+<meta name="build" content="20261224111418">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -378,7 +378,7 @@ const P=[
  {t:"Divine Féminine",img:"divine-mockup3",peek:"divine-mockup3",hero:"divine-mockup3",wide:1,c:"Affiches",y:2025,col:"#2a2a2c",imgs:["divine"],d:"Mise en scène en affiche d'une photo prise pendant le cours de photographie."},
  {t:"EthikWear",img:"ew-accueil",wide:1,c:"UI/UX",y:2025,col:"#345b7f",imgs:["ew-accueil"],story:[["duo","video/ew-lookbook.mp4?v=5","video/ew-capsule.mp4?v=5"],["full","img/ew-bottes-mockup.jpg"]],url:"https://www.figma.com/proto/DYSaspO29nPty6q5sIdU1w/EthikWear?node-id=409-141&starting-point-node-id=411%3A1300&page-id=80%3A309",d:"Projet scolaire dont le thème imposé était une marque de vêtements éthique et durable. Nous avons imaginé EthikWear, une marque qui repense le luxe en alliant esthétique, durabilité et exclusivité : des collections capsules en pièces limitées, fabriquées en Europe à partir de matériaux recyclés ou certifiés. Nous sommes partis de la veille pour aller jusqu'au prototype cliquable du site sur Figma."},
  {t:"Léabini",img:"leabini-lea",c:"Projets perso",y:2025,col:"#7a4a33",imgs:["leabini-sourire"],video:"img/presentation-lea.mp4",d:"Ma vidéo de présentation au format Konbini, réalisée en 1re année. En une minute, je raconte qui je suis, ce qui m'anime, mes inspirations et ce que je recherche, avec des sous-titres animés façon interview."},
- {t:"E.Leclerc Chartrons",img:"lec-donuts",real:1,c:"Réseaux sociaux",y:2026,col:"#1e5bc2",imgs:["lec-saintjacques","lec-donuts","lec-figue","lec-foirevins"],d:"Alternance comme assistante communication chez E.Leclerc Bordeaux-Chartrons (septembre à novembre 2026). J'étais chargée des réseaux sociaux du magasin : calendrier éditorial et création de contenus pour Facebook et Instagram. J'ai aussi réalisé des supports graphiques, des vidéos, de la PLV et de la signalétique dans le respect de la charte de l'enseigne, et participé à la promotion des opérations commerciales et des événements du magasin."}
+ {t:"E.Leclerc Chartrons",img:"lec-mockup",hero:"lec-mockup",peek:"lec-mockup",wide:1,real:1,c:"Réseaux sociaux",y:2026,col:"#1e5bc2",imgs:["lec-saintjacques","lec-donuts","lec-figue","lec-foirevins"],d:"Alternance comme assistante communication chez E.Leclerc Bordeaux-Chartrons (septembre à novembre 2026). J'étais chargée des réseaux sociaux du magasin : calendrier éditorial et création de contenus pour Facebook et Instagram. J'ai aussi réalisé des supports graphiques, des vidéos, de la PLV et de la signalétique dans le respect de la charte de l'enseigne, et participé à la promotion des opérations commerciales et des événements du magasin."}
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const art=(p,i,big)=>p.img?`<div class="art ${p.wide?"shot":"poster"}"><img src="img/${p.img}${big?"":"-s"}.jpg" alt="${esc(p.t)}" draggable="false" loading="${big?"eager":"lazy"}"></div>`:`<div class="art" style="background:${p.bg};color:${p.fg}">${p.sh==="c"?`<i style="width:58%;aspect-ratio:1;right:-12%;top:-18%;background:${p.fg};opacity:.9"></i>`:`<s style="width:36%;height:120%;right:12%;top:-10%;background:${p.fg};opacity:.9;transform:rotate(${(i%3-1)*14}deg)"></s>`}<b>${esc(p.t)}</b></div>`;
