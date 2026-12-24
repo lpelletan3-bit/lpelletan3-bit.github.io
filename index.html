@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="202612241101">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +65,7 @@ button:focus-visible,a:focus-visible,.card:focus-visible{outline:1px solid var(-
 #index{padding:0 300px 0 max(24px,4vw)}#index ol{list-style:none;margin:0;padding:0;width:min(1000px,100%)}
 #index li button{display:grid;grid-template-columns:3em minmax(0,1fr) auto 4em;align-items:baseline;gap:16px;width:100%;padding:14px 0;font-size:clamp(18px,2.1vw,30px);border-bottom:1px solid var(--line);color:var(--mute);text-align:left;transition:color .2s,padding .3s}
 #index li button:hover,#index li button:focus-visible{color:var(--acc);padding-left:10px}#index li .c,#index li span:first-child,#index li span:last-child{font-size:.5em}
-#peek{position:fixed;z-index:11;width:300px;pointer-events:none;opacity:0;transition:opacity .2s;transform:rotate(-3deg)}
+#peek .pk{display:none}#peek .pk.on{display:block}#peek{position:fixed;z-index:11;width:300px;pointer-events:none;opacity:0;transition:opacity .2s;transform:rotate(-3deg)}
 body.idx #index{display:flex}body.idx #stage{opacity:0;pointer-events:none}body.idx .lm{opacity:0;pointer-events:none}
 .panel{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:90px max(5vw,24px) 60px;clip-path:inset(100% 0 0 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
 .panel.open{clip-path:inset(0 0 0 0);visibility:visible}
@@ -537,8 +538,10 @@ $("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if
 const peek=$("#peek");
 const renderList=()=>{$("#list").innerHTML=P.map((p,i)=>cat==="Tout"||p.c===cat?`<li><button data-i="${i}"><span>${String(i+1).padStart(2,"0")}</span><span>${esc(p.t)}</span><span class="c">${esc(p.c)}</span><span style="text-align:right">${p.y||""}</span></button></li>`:"").join("")};renderList();
 $("#list").addEventListener("click",e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i)});
-$("#list").addEventListener("pointerover",e=>{const b=e.target.closest("button");if(!b)return;if(peek.dataset.i!==b.dataset.i){peek.dataset.i=b.dataset.i;peek.innerHTML=art(P[+b.dataset.i],+b.dataset.i)}peek.style.opacity=1});
-$("#list").addEventListener("pointerout",e=>{const t=e.relatedTarget;if(!(t&&t.closest&&t.closest("#list button")))peek.style.opacity=0});
+// aperçus préchargés une seule fois : survoler un projet affiche le sien sans recharger d'image
+peek.innerHTML=P.map((p,i)=>`<div class="pk" data-i="${i}">${art(p,i).replace('loading="lazy"','loading="eager"')}</div>`).join("");
+$("#list").addEventListener("pointerover",e=>{const b=e.target.closest("button");if(!b)return;peek.querySelectorAll(".pk").forEach(k=>k.classList.toggle("on",k.dataset.i===b.dataset.i));peek.style.opacity=1});
+$("#list").addEventListener("pointerleave",()=>peek.style.opacity=0);
 addEventListener("pointermove",e=>{peek.style.left=Math.min(e.clientX+30,W-peek.offsetWidth-20)+"px";peek.style.top=Math.max(10,Math.min(e.clientY-90,innerHeight-peek.offsetHeight-10))+"px"});
 // panneaux
 let cur=0,last=null;
@@ -684,6 +687,10 @@ setMode("orbit");
   if(!mi)return false;const b=mi.getBoundingClientRect(),w=mi.naturalWidth||mi.videoWidth,h=mi.naturalHeight||mi.videoHeight;if(!w||!h)return false;
   try{const sx=(r.left-b.left)/b.width*w,sy=(r.top-b.top)/b.height*h,sw=r.width/b.width*w,sh=r.height/b.height*h;cx.clearRect(0,0,12,12);cx.drawImage(mi,Math.max(0,sx),Math.max(0,sy),Math.max(1,sw),Math.max(1,sh),0,0,12,12);const d=cx.getImageData(0,0,12,12).data;let l=0;for(let k=0;k<d.length;k+=4)l+=.2126*d[k]+.7152*d[k+1]+.0722*d[k+2];return l/(d.length/4)<135}catch(e){return false}};
  const mini=document.querySelector("#pjmini"),cl=document.querySelector("#proj .close"),tick=()=>{requestAnimationFrame(tick);if(!document.querySelector("#proj").classList.contains("open"))return;if((tick.n=(tick.n||0)+1)%6)return;mini.classList.toggle("dk",dark(mini.querySelector("b")));if(cl)cl.classList.toggle("dk",dark(cl))};requestAnimationFrame(tick)}
+</script>
+<script>
+// si une version plus récente du site est en ligne, la page se recharge toute seule (évite le cache)
+(()=>{const me=document.querySelector('meta[name=build]').content;fetch("./?b="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==me&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})})();
 </script>
 </body>
 </html>
