@@ -432,7 +432,7 @@
     .entry { width: clamp(140px, 17vw, 200px); }
   }
   /* ---------- Phone width: pages stacked ---------- */
-  @media (max-width: 760px) {
+  @media (max-width: 1px) {
     .desk { padding-block: 28px 32px; height: auto; overflow: visible; justify-content: flex-start; }
     .prop { display: none; }
     .desk { padding-block: 28px 32px; }
@@ -500,6 +500,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+@media (max-width: 760px) { .prop, .dated, .phone-set { display: none !important; } .desk { justify-content: center; } .controls { transform: scale(.78); transform-origin: center bottom; } }
 </style>
 </head>
 <body>
