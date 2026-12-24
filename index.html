@@ -445,7 +445,7 @@ const orbit=(()=>{
  // Léa au centre
  const ld=new T.TextureLoader();
  // figurine : image fixe (PNG transparent)
- const vt=ld.load("img/figurine-poster.png");vt.minFilter=T.LinearFilter;vt.magFilter=T.LinearFilter;vt.generateMipmaps=false;
+ const vt=ld.load("img/figurine.png?v=1");vt.minFilter=T.LinearFilter;vt.magFilter=T.LinearFilter;vt.generateMipmaps=false;
  const useNight=()=>{};
  const onTheme=d=>{gm.color.set(d?0x3a2f25:0xe3e3e8);if(d)gm.color.convertSRGBToLinear();lea.material.uniforms.tn.value.set(...(d?[1.0,.86,.7]:[1,1,1]));};
  (window.__th=window.__th||[]).push(d=>onTheme(d));if(document.documentElement.classList.contains("dark"))setTimeout(()=>onTheme(true));
