@@ -444,20 +444,15 @@ const orbit=(()=>{
  for(let y=-12;y<=12;y+=3){const pts=[];for(let k=0;k<=64;k++){const a=k/64*Math.PI*2;pts.push(new T.Vector3(Math.sin(a)*16,y,Math.cos(a)*16))}grid.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),gm))}
  // Léa au centre
  const ld=new T.TextureLoader();
- // figurine : vidéo en boucle (couleur en haut, alpha en bas)
- const fv=document.createElement("video");fv.src="img/figurine-loop.mp4?v=6";fv.muted=true;fv.loop=true;fv.playsInline=true;fv.setAttribute("playsinline","");fv.preload="auto";
- if(!reduce){fv.autoplay=true;fv.play().catch(()=>{});addEventListener("pointerdown",()=>fv.paused&&fv.play().catch(()=>{}),{once:true})}
- const vt=new T.VideoTexture(fv);vt.minFilter=T.LinearFilter;vt.magFilter=T.LinearFilter;vt.generateMipmaps=false;
- const fn=document.createElement("video");fn.muted=true;fn.loop=true;fn.playsInline=true;fn.setAttribute("playsinline","");fn.preload="none";let nOK=false;
- const nt=new T.VideoTexture(fn);nt.minFilter=T.LinearFilter;nt.magFilter=T.LinearFilter;nt.generateMipmaps=false;
- fn.addEventListener("loadeddata",()=>{nOK=true;if(document.documentElement.classList.contains("dark"))useNight(true)});
- let gD,gN;const useNight=d=>{if(!gD){gD=lea.geometry;gN=new T.PlaneGeometry(LH*652/1036,LH*1086/1036).translate(LH*4/1036,LH*42/1036,0)}const u=d&&nOK;lea.material.uniforms.map.value=u?nt:vt;lea.geometry=u?gN:gD;const on=u?fn:fv,off=u?fv:fn;off.pause();if(!reduce)on.play().catch(()=>{})};
- const onTheme=d=>{gm.color.set(d?0x3a2f25:0xe3e3e8);if(d)gm.color.convertSRGBToLinear();lea.material.uniforms.tn.value.set(...(d?[1.0,.86,.7]:[1,1,1]));if(d&&!fn.src){fn.src="img/figurine-night.mp4?v=2";fn.load()}useNight(d)};
+ // figurine : image fixe (PNG transparent)
+ const vt=ld.load("img/figurine-poster.png");vt.minFilter=T.LinearFilter;vt.magFilter=T.LinearFilter;vt.generateMipmaps=false;
+ const useNight=()=>{};
+ const onTheme=d=>{gm.color.set(d?0x3a2f25:0xe3e3e8);if(d)gm.color.convertSRGBToLinear();lea.material.uniforms.tn.value.set(...(d?[1.0,.86,.7]:[1,1,1]));};
  (window.__th=window.__th||[]).push(d=>onTheme(d));if(document.documentElement.classList.contains("dark"))setTimeout(()=>onTheme(true));
  const updFig=()=>{};
  const LH=4.2,lea=new T.Mesh(new T.PlaneGeometry(LH*486/1036,LH),new T.ShaderMaterial({uniforms:{map:{value:vt},op:{value:0},tn:{value:new T.Vector3(1,1,1)}},transparent:true,depthWrite:false,
   vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-  fragmentShader:"uniform sampler2D map;uniform float op;uniform vec3 tn;varying vec2 vUv;void main(){vec3 c=texture2D(map,vec2(vUv.x,.5+vUv.y*.5)).rgb;float a=texture2D(map,vec2(vUv.x,vUv.y*.5)).r;gl_FragColor=vec4(c*tn,a*op);}"}));
+  fragmentShader:"uniform sampler2D map;uniform float op;uniform vec3 tn;varying vec2 vUv;void main(){vec4 t=texture2D(map,vUv);gl_FragColor=vec4(t.rgb*tn,t.a*op);}"}));
  lea.position.set(0,-.55,0);lea.renderOrder=1;scene.add(lea);
  // cartes
  const cards=[];
