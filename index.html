@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224111834">
+<meta name="build" content="20261224112349">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -634,14 +634,14 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
  addEventListener("resize",()=>{if(isOn&&mode==="c")center()});
  $("#pjpage").addEventListener("click",e=>{const m=e.target.closest("img");if(!m||m.closest(".pj-next"))return;const imgs=[...$("#pjpage").querySelectorAll("img")].filter(x=>!x.closest(".pj-next"));const k=imgs.indexOf(m);if(k<0)return;e.preventDefault();e.stopPropagation();openLB(imgs,k,$("#pjmt").textContent)})}
 // fin de projet : continuer à scroller ouvre le projet suivant (zoom vers le projet suivant)
-{const pr=$("#proj");let hold=0,acc=0,since=0,lock=0,ty=null,idle;const nm="c",TH=320;
+{const pr=$("#proj");let hold=0,holdMax=0,acc=0,since=0,lock=0,ty=null,idle;const nm="c",TH=320;
  const atEnd=()=>pr.scrollTop+pr.clientHeight>=pr.scrollHeight-4;
  const peek=()=>$("#pjnext .peek");
  const prog=v=>{v=Math.min(1,v);const n=$("#pjnext");if(!n)return;
   if(nm==="c"){if(v>0&&!prog.pl){const q=P[(cur+1)%P.length];prog.pl=new Image();prog.pl.src="img/"+(q.hero||q.imgs[0])+".jpg"}if(!v)prog.pl=null;const p=peek();if(p){p.style.transition="transform .25s";p.style.transform=v?`scale(${.9+v*.6})`:""}}};
  const reset=()=>{acc=0;prog(0)};
  const T=d=>new Promise(r=>setTimeout(r,reduce?0:d));
- const go=async()=>{lock=Date.now()+1800;hold=Date.now()+2000;pr.classList.add("nxhold");const rel=()=>Date.now()<hold?setTimeout(rel,100):pr.classList.remove("nxhold");setTimeout(rel,2000);const pg=$("#pjpage");
+ const go=async()=>{lock=Date.now()+1800;hold=Date.now()+2000;holdMax=Date.now()+2400;pr.classList.add("nxhold");const rel=()=>Date.now()<hold?setTimeout(rel,100):pr.classList.remove("nxhold");setTimeout(rel,2000);const pg=$("#pjpage");
   {const p=peek(),im=p&&p.querySelector("img");const q=P[(cur+1)%P.length],hs=q.hero||q.imgs[0];
    const pre=prog.pl&&prog.pl.complete&&prog.pl.naturalWidth?prog.pl:null,he=$("#pjpage .pj-hero");
    const isE=q.embed&&!q.hero;if(!im||!pre||!he||(q.video&&!q.hero)){open(cur+1);return}
@@ -661,7 +661,7 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
    await T(680);wh.style.transition="opacity .5s";wh.style.opacity="0";if(isE){a.style.transition="opacity .5s";a.style.opacity="0"}await T(520);a.remove();wh.remove();document.querySelectorAll("#pjpage .pj-hero>*").forEach(x=>x.style.animation="none");document.body.classList.remove("nxz");acc=0}};
  const push=d=>{if(Date.now()<lock||!pr.classList.contains("open"))return;if(!atEnd()){since=0;reset();return}if(!since)since=Date.now();if(Date.now()-since<250)return;acc+=d;prog(acc/TH);clearTimeout(idle);idle=setTimeout(()=>{if(acc<TH)reset()},700);if(acc>=TH)go()};
  // pendant et juste après le passage, on ignore l'élan du trackpad pour rester en haut du projet suivant
- const held=e=>{if(Date.now()<hold){e.preventDefault();e.stopImmediatePropagation();hold=Math.max(hold,Date.now()+220);return true}};
+ const held=e=>{if(Date.now()<hold){e.preventDefault();e.stopImmediatePropagation();hold=Math.min(holdMax,Math.max(hold,Date.now()+220));return true}};
  pr.addEventListener("wheel",held,{passive:false,capture:true});pr.addEventListener("touchmove",held,{passive:false,capture:true});
  pr.addEventListener("wheel",e=>{if(e.deltaY>0)push(e.deltaY);else if(Date.now()>lock){since=0;reset()}},{passive:true});
  pr.addEventListener("touchstart",e=>{ty=e.touches[0].clientY;acc=0},{passive:true});
