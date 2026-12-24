@@ -222,7 +222,7 @@ body.intro .ui,body.intro .lm,body.intro .filters{opacity:0}
 .pj-full{margin:26vh auto 0;max-width:1400px}
 .pj-par video,.pj-par>img,.pj-full video,.pj-full img{display:block;width:100%;height:auto}
 .pj-par{will-change:transform}
-.pj-next{margin-top:30vh;padding:12vh max(5vw,24px) 22vh;border-top:1px solid var(--line);text-align:center;cursor:pointer;display:block;width:100%}
+.pj-next{margin-top:calc(30vh + 110px);padding:12vh max(5vw,24px) 22vh;border-top:1px solid var(--line);text-align:center;cursor:pointer;display:block;width:100%}
 .pj-next .pj-lbl{display:block;margin-bottom:24px}.pj-next{position:relative}.pj-next::after{content:"";position:absolute;left:50%;bottom:10vh;width:min(240px,50vw);height:1px;margin-left:calc(min(240px,50vw)/-2);background:var(--ink);transform:scaleX(var(--np,0));transform-origin:left;transition:transform .2s}#pjpage{transition:opacity .35s}#pjpage.swap{opacity:0}
 .pj-next b{display:block;font:700 clamp(44.8px,8.8vw,152px)/.96 Futura,"Futura PT",Jost,sans-serif;transition:color .4s}
 .pj-next:hover b{color:var(--acc)}
@@ -271,7 +271,7 @@ body.pnl .nav{top:0;right:0;left:0;padding:22px 24px 10px;justify-content:flex-e
 @media(max-width:1024px){  #proj.open::before{content:"";position:fixed;top:0;left:0;right:0;height:76px;background:var(--bg);z-index:40;pointer-events:none}  #proj .close{top:20px;color:var(--ink)!important}#proj #pjmini{top:16px;max-width:52vw;color:var(--ink)!important}
  .lm{display:none}}
 @media(max-width:1024px) and (min-width:701px){}
-@media(max-width:700px){body.idx .filters{display:flex;flex-direction:row;flex-wrap:wrap;top:76px;left:24px;right:24px;transform:none;gap:2px 16px;opacity:1;min-width:0}.hi-info div:nth-child(1),.hi-info div:nth-child(2){top:0}.hello-orbit{top:200px;height:calc(100% - 200px)}.pj-intro{margin-top:9vh}.pj-next{margin-top:14vh}}
+@media(max-width:700px){body.idx .filters{display:flex;flex-direction:row;flex-wrap:wrap;top:76px;left:24px;right:24px;transform:none;gap:2px 16px;opacity:1;min-width:0}.hi-info div:nth-child(1),.hi-info div:nth-child(2){top:0}.hello-orbit{top:200px;height:calc(100% - 200px)}.pj-intro{margin-top:9vh}.pj-next{margin-top:calc(14vh + 90px)}.pj-solo{width:100%;margin-left:0}}
 </style>
 </head>
 <body class="intro orb">
