@@ -11,12 +11,12 @@ window.helloOrbit=(host,photo,isOn)=>{
  const gm=new T.LineBasicMaterial({color:0xe3e3e8,transparent:true,opacity:1}),grid=new T.Group();scene.add(grid);
  for(let k=0;k<12;k++){const a=k/12*Math.PI*2,g=new T.BufferGeometry().setFromPoints([new T.Vector3(Math.sin(a)*16,-14,Math.cos(a)*16),new T.Vector3(Math.sin(a)*16,14,Math.cos(a)*16)]);grid.add(new T.Line(g,gm))}
  for(let y=-12;y<=12;y+=3){const pts=[];for(let k=0;k<=64;k++){const a=k/64*Math.PI*2;pts.push(new T.Vector3(Math.sin(a)*16,y,Math.cos(a)*16))}grid.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),gm))}
- // la figurine animée au centre, comme sur Travaux (vidéo : couleur en haut, alpha en bas)
- const fv=document.createElement("video");fv.src=photo;fv.muted=true;fv.loop=true;fv.playsInline=true;fv.setAttribute("playsinline","");fv.preload="auto";
- const vt=new T.VideoTexture(fv);vt.minFilter=T.LinearFilter;vt.magFilter=T.LinearFilter;vt.generateMipmaps=false;
+ // la figurine au centre, comme sur Travaux (image fixe détourée)
+ const fv={play(){return Promise.resolve()},pause(){}};
+ const vt=new T.TextureLoader().load(photo);vt.minFilter=T.LinearFilter;vt.magFilter=T.LinearFilter;vt.generateMipmaps=false;
  const LH=4.2,lea=new T.Mesh(new T.PlaneGeometry(LH*486/1036,LH),new T.ShaderMaterial({uniforms:{map:{value:vt}},transparent:true,depthWrite:false,
   vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-  fragmentShader:"uniform sampler2D map;varying vec2 vUv;void main(){vec3 c=texture2D(map,vec2(vUv.x,.5+vUv.y*.5)).rgb;float a=texture2D(map,vec2(vUv.x,vUv.y*.5)).r;gl_FragColor=vec4(c,a);}"}));
+  fragmentShader:"uniform sampler2D map;varying vec2 vUv;void main(){gl_FragColor=texture2D(map,vUv);}"}));
  lea.renderOrder=1;scene.add(lea);let vOn=false;
  // les mots, posés sur la spirale comme les cartes projets
  const tex={};const wordTex=w=>{if(tex[w])return tex[w];const fs=200,c=document.createElement("canvas"),g=c.getContext("2d");g.font=`500 ${fs}px Futura,"Futura PT",Jost,sans-serif`;

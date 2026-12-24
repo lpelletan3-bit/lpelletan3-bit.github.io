@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224110714">
+<meta name="build" content="20261224111039">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -367,7 +367,7 @@ body.pnl .nav{top:0;right:0;left:0;padding:22px 24px 10px;justify-content:flex-e
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="hello-orbit.js?v=3"></script>
+<script src="hello-orbit.js?v=2"></script>
 <script>
 {
 const P=[
@@ -520,7 +520,7 @@ const orbit=(()=>{
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{root:$("#about"),threshold:.2});document.querySelectorAll("#about .up").forEach(el=>io.observe(el));
  $("#cvopen2").onclick=()=>$("#cvopen").click()}
 // À propos : « Hello, moi c'est Léa » tourne en spirale autour de Léa, comme les projets sur la page Travaux
-{const hi=$(".hi"),cv=window.helloOrbit?helloOrbit(hi,"img/figurine-loop.mp4?v=6",()=>$("#about").classList.contains("open")):null;
+{const hi=$(".hi"),cv=window.helloOrbit?helloOrbit(hi,"img/figurine.png?v=1",()=>$("#about").classList.contains("open")):null;
  $("#hiring").remove();if(cv){hi.prepend(cv);$(".hi-stage").style.display="none"}}
 // modes
 const setMode=m=>{if(m==="orbit"&&!orbit)m="float";mode=m;document.body.classList.toggle("idx",m==="index");document.body.classList.toggle("orb",m==="orbit");
