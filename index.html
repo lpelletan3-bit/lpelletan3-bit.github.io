@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225174856">
+<meta name="build" content="20261225175423">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,7 @@ button:focus-visible,a:focus-visible,.card:focus-visible{outline:1px solid var(-
 .emb.full{position:fixed;inset:0;z-index:60;height:auto;border:0}.emb.full .fs{top:12px;bottom:auto}
 .vid{display:block;height:min(78vh,760px);max-width:100%;aspect-ratio:9/16;background:#000}
 .cvbox{margin-top:56px;max-width:1240px}.cvthumb{display:block;width:min(360px,100%);box-shadow:0 20px 50px rgba(0,0,0,.18);transform:rotate(-1.5deg);transition:transform .3s}.cvthumb:hover{transform:rotate(0) scale(1.02)}.cvthumb img{display:block;width:100%}
-.cvbig{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px;cursor:zoom-out}.cvbig img{width:min(900px,100%);height:auto}
+.cvbig{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px;cursor:zoom-out}.cvbig img{width:min(900px,100%);height:auto;margin-bottom:70px}.cvbar{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;pointer-events:none}.cvbar>*{pointer-events:auto;box-shadow:0 8px 30px rgba(0,0,0,.35)}.cvbar .btn{background:#4b5bff;color:#fff}.cvbar .btn:hover{background:#121214}.cvbar .btn.x{background:#fff;color:#121214;border:0}.cvbar .btn.x:hover{background:#e6e6ea}
 .art.poster{aspect-ratio:595/842;background:#111}.art img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hero .art.poster{aspect-ratio:auto;width:min(100%,560px);box-shadow:0 30px 80px rgba(0,0,0,.2)}.hero .art.poster img{height:auto}
 .art b{position:absolute;inset:auto 8% 8% 8%;font:700 clamp(14.4px,2.1vw,27.2px)/.9 Futura,"Futura PT",Jost,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
@@ -597,7 +597,10 @@ $("#pjpage").addEventListener("click",e=>{if(e.target.id!=="fs")return;const em=
 let cvBlob=null;fetch("cv-lea-pelletan.pdf").then(r=>r.ok?r.blob():null).then(b=>cvBlob=b).catch(()=>{});
 let dl=null;if(window.claude&&window.claude.use){window.claude.use("downloads").then(n=>dl=n).catch(()=>{})}
 $("#cvdl").addEventListener("click",async e=>{if(!dl)return;e.preventDefault();try{const b=cvBlob||await (await fetch("cv-lea-pelletan.pdf")).blob();await dl.save({filename:"CV-Lea-Pelletan.pdf",data:b})}catch(err){console.warn("download",err)}});
-$("#cvopen").onclick=()=>{const d=document.createElement("div");d.className="cvbig";d.innerHTML='<img src="img/cv-2026.jpg?v=6" alt="CV de Léa Pelletan">';d.onclick=()=>d.remove();document.body.appendChild(d)};
+$("#cvopen").onclick=()=>{const d=document.createElement("div"),from=document.activeElement;d.className="cvbig";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","CV de Léa Pelletan");
+ d.innerHTML='<img src="img/cv-2026.jpg?v=6" alt="CV de Léa Pelletan"><div class="cvbar"><a class="btn" href="cv-lea-pelletan.pdf" download="CV-Lea-Pelletan.pdf">Télécharger le PDF ↓</a><button type="button" class="btn x">Fermer ✕</button></div>';
+ const key=e=>{if(e.key!=="Escape")return;e.stopImmediatePropagation();close()},close=()=>{d.remove();removeEventListener("keydown",key,true);if(from&&from.focus)from.focus({preventScroll:true})};
+ addEventListener("keydown",key,true);d.onclick=e=>{if(!e.target.closest("a"))close()};document.body.appendChild(d);d.querySelector("a").focus({preventScroll:true})};
 const closeAll=()=>{document.querySelectorAll("video").forEach(v=>v.pause());setTimeout(()=>{if(!$("#proj").classList.contains("open"))$("#pjpage").innerHTML=""},700);const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;document.querySelectorAll(".panel.open:not(.out)").forEach(p=>{p.classList.add("out");clearTimeout(p._t);p._t=setTimeout(()=>{p.classList.add("snap");p.classList.remove("open","out","top");requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove("snap")))},rm?0:720)});setNav("");if(location.hash)history.replaceState(null,"",location.pathname+location.search);if(last&&last.focus)last.focus();last=null};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
 document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();const g=a.dataset.go;if(g==="travaux"){closeAll();setMode("orbit");return}last=a;show(g==="about"?"#about":"#contact")});
