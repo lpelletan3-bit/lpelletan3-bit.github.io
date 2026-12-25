@@ -38,10 +38,6 @@ window.cvPrinter=(host,src,opt={})=>{
  // bouton et voyant
  const btn=new T.Mesh(new T.CylinderGeometry(.082,.09,.05,40),white);btn.rotation.x=Math.PI/2;btn.position.set(PW/2-.34,0,.39);pr.add(btn);
  const led=new T.Mesh(new T.CircleGeometry(.022,24),new T.MeshBasicMaterial({color:0xffffff,transparent:true}));led.position.set(PW/2-.53,0,.384);pr.add(led);
- // le nom, posé sur la façade
- const name=new T.Mesh(new T.PlaneGeometry(1.2,.2),new T.MeshBasicMaterial({transparent:true,depthWrite:false}));name.position.set(-PW/2+.84,-.005,.384);name.visible=false;pr.add(name);
- const label=()=>{const c=document.createElement("canvas");c.width=1200;c.height=200;const g=c.getContext("2d");g.font='500 104px Futura,"Futura PT",Jost,sans-serif';g.fillStyle="#fff";g.textBaseline="middle";g.fillText("Léa Pelletan",12,106);
-  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;name.material.map=t;name.material.needsUpdate=true;name.visible=true;wake()};
  // la lumière de la tête d'impression, qui balaie la fente
  const glow=new T.Mesh(new T.PlaneGeometry(1.1,.2),new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:T.AdditiveBlending,uniforms:{o:{value:0}},
   vertexShader:"varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
@@ -111,7 +107,6 @@ window.cvPrinter=(host,src,opt={})=>{
  cv.addEventListener("pointerleave",()=>{hot=null;px=py=0;cv.classList.remove("hov");wake()});
  cv.addEventListener("click",e=>{const[h]=hit(e);if(h==="printer")print();else if(h==="sheet"&&opt.onOpen)opt.onOpen()});
  new T.TextureLoader().load(src,x=>{x.anisotropy=ren.capabilities.getMaxAnisotropy();U.map.value=x;ready=true;if(want){want=false;print()}wake()});
- (document.fonts?document.fonts.load("500 104px Jost").catch(()=>{}):Promise.resolve()).then(label);
  if(window.ResizeObserver)new ResizeObserver(()=>{size();wake()}).observe(cv);else addEventListener("resize",()=>{size();wake()});
  const root=opt.root||null;
  new IntersectionObserver(es=>{on=es[es.length-1].isIntersecting;if(on){size();wake()}},{root}).observe(cv);
