@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225172647">
+<meta name="build" content="20261225174033">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,7 +212,7 @@ body.intro .ui,body.intro .lm,body.intro .filters{opacity:0}
 #lb .lb-ar{display:flex;gap:28px}
 #lb .lb-a{font-size:12px}
 #lb .lb-bar{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);transition:width .7s cubic-bezier(.7,0,.2,1)}
-.lb-fly{position:fixed;z-index:81;object-fit:contain;pointer-events:none;transition:transform .75s cubic-bezier(.7,0,.2,1);transform-origin:0 0}
+.lb-fly{position:fixed;z-index:81;object-fit:contain;pointer-events:none;transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-origin:0 0}
 /* A : zoom depuis l'image */
 #lb.ma{background:transparent;transition:background-color .6s}#lb.ma.bg{background:var(--bg)}
 #lb.ma .lb-top,#lb.ma .lb-bot{opacity:0;transition:opacity .4s}#lb.ma.bg .lb-top,#lb.ma.bg .lb-bot{opacity:1;transition-delay:.35s}
@@ -619,7 +619,7 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
  const meta=()=>{lb.querySelector(".lb-n").textContent=pad(i+1)+" / "+pad(list.length);lb.querySelector(".lb-cap").textContent=list[i].alt||"";lb.querySelector(".lb-bar").style.width=((i+1)/list.length*100)+"%";lb.querySelectorAll(".lb-a").forEach(b=>b.style.visibility=list.length>1?"":"hidden")};
  const mk=src=>{const m=new Image();m.src=src;m.alt="";m.decoding="async";return m};
  const fit=(w,h)=>{const r=st.getBoundingClientRect(),s=Math.min(r.width/w,r.height/h);return{w:w*s,h:h*s,x:r.left+(r.width-w*s)/2,y:r.top+(r.height-h*s)/2}};
- const fly=async(from,to,img,back)=>{const f=mk(img.currentSrc||img.src);f.className="lb-fly";const a=back?to:from,b=back?from:to;Object.assign(f.style,{left:b.x+"px",top:b.y+"px",width:b.w+"px",height:b.h+"px"});f.style.transition="none";f.style.transform=`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.w/b.w},${a.h/b.h})`;document.body.appendChild(f);f.getBoundingClientRect();f.style.transition="";f.style.transform="none";await T(760);return f};
+ const fly=async(from,to,img,back)=>{const f=mk(img.currentSrc||img.src);f.className="lb-fly";const a=back?to:from,b=back?from:to;Object.assign(f.style,{left:b.x+"px",top:b.y+"px",width:b.w+"px",height:b.h+"px"});f.style.transition="none";f.style.transform=`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.w/b.w},${a.h/b.h})`;document.body.appendChild(f);f.getBoundingClientRect();f.style.transition="";f.style.transform="none";await T(820);return f};
  const pick=()=>lb.querySelectorAll(".lb-pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
  const show=async(n,d)=>{if(busy)return;busy=true;const prev=i;i=(n+list.length)%list.length;meta();const src=list[i].currentSrc||list[i].src;
   if(mode==="c"){mark();busy=false;center(1);return}
@@ -635,7 +635,11 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
   if(mode==="a"){const r=th.getBoundingClientRect(),w=th.naturalWidth||r.width,h=th.naturalHeight||r.height;const to=fit(w,h);th.style.visibility="hidden";requestAnimationFrame(()=>lb.classList.add("bg"));const f=await fly({x:r.left,y:r.top,w:r.width,h:r.height},to,th);cur=mk(src);st.appendChild(cur);f.remove();th.style.visibility=""}
   else if(mode==="b"){cur=mk(src);cur.className="first";st.appendChild(cur);lb.getBoundingClientRect();lb.classList.add("bg");await T(380);cur.classList.remove("first");await T(800)}
   else{track=document.createElement("div");track.className="lb-tr enter";list.forEach((m,k)=>{const x=mk(m.currentSrc||m.src);if(k===i)x.className="cur";x.addEventListener("click",e=>{e.stopPropagation();if(k===i)closeLB();else show(k,k>i?1:-1)});track.appendChild(x)});track.prepend(document.createElement("i"));track.appendChild(document.createElement("i"));st.appendChild(track);
-   let rq=0;track.addEventListener("scroll",()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const c=track.scrollLeft+track.clientWidth/2;let b=i,bd=1e9;track.querySelectorAll("img").forEach((m,k)=>{const d=Math.abs(m.offsetLeft+m.offsetWidth/2-c);if(d<bd){bd=d;b=k}});if(b!==i){i=b;meta();mark()}})},{passive:true});lb.getBoundingClientRect();lb.classList.add("bg");track.classList.add("still");await Promise.all([...track.querySelectorAll("img")].map(m=>m.decode().catch(()=>{})));center();track.getBoundingClientRect();track.classList.remove("still");await T(60);track.classList.remove("enter");await T(700)}
+   let rq=0;track.addEventListener("scroll",()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const c=track.scrollLeft+track.clientWidth/2;let b=i,bd=1e9;track.querySelectorAll("img").forEach((m,k)=>{const d=Math.abs(m.offsetLeft+m.offsetWidth/2-c);if(d<bd){bd=d;b=k}});if(b!==i){i=b;meta();mark()}})},{passive:true});track.classList.add("still");await Promise.all([...track.querySelectorAll("img")].map(m=>m.decode().catch(()=>{})));center();
+   // l'image cliquée s'agrandit depuis sa place dans la page jusqu'au centre, puis les autres apparaissent
+   const c=track.querySelectorAll("img")[i],r=th.getBoundingClientRect(),q=c.getBoundingClientRect();c.style.visibility="hidden";lb.getBoundingClientRect();lb.classList.add("bg");
+   if(r.width&&r.bottom>0&&r.top<innerHeight){th.style.visibility="hidden";const f=await fly({x:r.left,y:r.top,w:r.width,h:r.height},{x:q.left,y:q.top,w:q.width,h:q.height},th);c.style.visibility="";await new Promise(z=>requestAnimationFrame(z));f.remove();th.style.visibility=""}else{c.style.visibility="";await T(400)}
+   track.getBoundingClientRect();track.classList.remove("still");await T(60);track.classList.remove("enter");await T(700)}
   busy=false;lb.querySelector(".lb-x").focus({focusVisible:false})};
  const closeLB=async()=>{if(!isOn||busy)return;busy=true;const th=list[i];
   if(mode==="a"&&cur){const r=th.getBoundingClientRect(),c=cur.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight;if(vis){th.style.visibility="hidden";cur.style.visibility="hidden";lb.classList.remove("bg");const f=await fly({x:r.left,y:r.top,w:r.width,h:r.height},{x:c.left,y:c.top,w:c.width,h:c.height},cur,true);f.remove();th.style.visibility=""}else{lb.classList.remove("bg");await T(500)}}
