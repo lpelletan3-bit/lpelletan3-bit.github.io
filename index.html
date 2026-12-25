@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225112830">
+<meta name="build" content="20261225175423">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,7 @@ button:focus-visible,a:focus-visible,.card:focus-visible{outline:1px solid var(-
 .emb.full{position:fixed;inset:0;z-index:60;height:auto;border:0}.emb.full .fs{top:12px;bottom:auto}
 .vid{display:block;height:min(78vh,760px);max-width:100%;aspect-ratio:9/16;background:#000}
 .cvbox{margin-top:56px;max-width:1240px}.cvthumb{display:block;width:min(360px,100%);box-shadow:0 20px 50px rgba(0,0,0,.18);transform:rotate(-1.5deg);transition:transform .3s}.cvthumb:hover{transform:rotate(0) scale(1.02)}.cvthumb img{display:block;width:100%}
-.cvbig{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px;cursor:zoom-out}.cvbig img{width:min(900px,100%);height:auto}
+.cvbig{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px;cursor:zoom-out}.cvbig img{width:min(900px,100%);height:auto;margin-bottom:70px}.cvbar{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;pointer-events:none}.cvbar>*{pointer-events:auto;box-shadow:0 8px 30px rgba(0,0,0,.35)}.cvbar .btn{background:#4b5bff;color:#fff}.cvbar .btn:hover{background:#121214}.cvbar .btn.x{background:#fff;color:#121214;border:0}.cvbar .btn.x:hover{background:#e6e6ea}
 .art.poster{aspect-ratio:595/842;background:#111}.art img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hero .art.poster{aspect-ratio:auto;width:min(100%,560px);box-shadow:0 30px 80px rgba(0,0,0,.2)}.hero .art.poster img{height:auto}
 .art b{position:absolute;inset:auto 8% 8% 8%;font:700 clamp(14.4px,2.1vw,27.2px)/.9 Futura,"Futura PT",Jost,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
@@ -149,7 +149,7 @@ body.intro .ui,body.intro .lm,body.intro .filters{opacity:0}
 .up{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .cvend .cvthumb.up{transform:translateY(120px) rotate(8deg);transition-duration:1.2s}
 .up.in{opacity:1;transform:none}.cvend .cvthumb.up.in{transform:rotate(-3deg)}.cvend .cvthumb.up.in:hover{transform:rotate(0) scale(1.02);transition-duration:.3s}
-.cvp{position:relative;width:min(600px,46vw)}.cvp-cv{display:block;width:100%;aspect-ratio:4/5;max-height:88vh;touch-action:pan-y}.cvp-st{margin:6px 0 0;text-align:center;color:var(--mute);min-height:28px;display:flex;gap:14px;align-items:center;justify-content:center}.cvp-st button{color:var(--ink);min-height:28px;border-bottom:1px solid var(--acc)}.cvp-st button[hidden]{display:none}.cvend.has-print .cvthumb{display:none}
+.cvp{position:relative;width:min(600px,46vw)}.cvp-cv{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;max-height:88vh;touch-action:pan-y}.cvp-cv canvas{position:absolute;pointer-events:none}.cvend.has-print .cvthumb{display:none}
 .cvtxt .up:nth-child(3){transition-delay:.12s}.cvtxt .up:nth-child(4){transition-delay:.24s}
 .hi{position:relative;height:100vh;min-height:560px;margin:-90px calc(-1*max(5vw,24px)) 0;overflow:hidden}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -369,7 +369,7 @@ body.pnl .nav{top:0;right:0;left:0;padding:22px 24px 10px;justify-content:flex-e
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="hello-orbit.js?v=2"></script>
-<script src="cv-print.js?v=1"></script>
+<script src="cv-print.js?v=6"></script>
 <script>
 {
 const P=[
@@ -522,11 +522,9 @@ const orbit=(()=>{
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{root:$("#about"),threshold:.2});document.querySelectorAll("#about .up").forEach(el=>io.observe(el));
  $("#cvopen2").onclick=()=>$("#cvopen").click()}
 // l'imprimante du CV ; sans 3D ou avec les animations réduites, la vignette du CV reste en place
-if(!reduce&&window.cvPrinter){const end=$(".cvend"),box=document.createElement("div");box.className="cvp";box.innerHTML='<p class="cvp-st"><span></span><button type="button" hidden>Réimprimer</button></p>';
- const st=box.querySelector("span"),re=box.querySelector("button"),TXT={idle:"",print:"Impression en cours…",dry:"L'encre sèche…",done:(matchMedia("(pointer:coarse)").matches?"Touche":"Clique sur")+" la feuille pour l'agrandir"};
- end.appendChild(box);
- const pr=cvPrinter(box,"img/cv-print.jpg?v=1",{root:$("#about"),dark:()=>document.documentElement.classList.contains("dark"),onOpen:()=>$("#cvopen").click(),onState:s=>{st.textContent=TXT[s];re.hidden=s!=="done"}});
- if(pr){end.classList.add("has-print");re.onclick=pr.print;(window.__th=window.__th||[]).push(pr.refresh)}else box.remove()}
+if(!reduce&&window.cvPrinter){const end=$(".cvend"),box=document.createElement("div");box.className="cvp";end.appendChild(box);
+ const pr=cvPrinter(box,"img/cv-print.jpg?v=1",{root:$("#about"),dark:()=>document.documentElement.classList.contains("dark"),onOpen:()=>$("#cvopen").click()});
+ if(pr){end.classList.add("has-print");(window.__th=window.__th||[]).push(pr.refresh)}else box.remove()}
 // À propos : « Hello, moi c'est Léa » tourne en spirale autour de Léa, comme les projets sur la page Travaux
 {const hi=$(".hi"),cv=window.helloOrbit?helloOrbit(hi,"img/figurine.png?v=1",()=>$("#about").classList.contains("open")):null;
  $("#hiring").remove();if(cv){hi.prepend(cv);$(".hi-stage").style.display="none"}}
@@ -599,7 +597,10 @@ $("#pjpage").addEventListener("click",e=>{if(e.target.id!=="fs")return;const em=
 let cvBlob=null;fetch("cv-lea-pelletan.pdf").then(r=>r.ok?r.blob():null).then(b=>cvBlob=b).catch(()=>{});
 let dl=null;if(window.claude&&window.claude.use){window.claude.use("downloads").then(n=>dl=n).catch(()=>{})}
 $("#cvdl").addEventListener("click",async e=>{if(!dl)return;e.preventDefault();try{const b=cvBlob||await (await fetch("cv-lea-pelletan.pdf")).blob();await dl.save({filename:"CV-Lea-Pelletan.pdf",data:b})}catch(err){console.warn("download",err)}});
-$("#cvopen").onclick=()=>{const d=document.createElement("div");d.className="cvbig";d.innerHTML='<img src="img/cv-2026.jpg?v=6" alt="CV de Léa Pelletan">';d.onclick=()=>d.remove();document.body.appendChild(d)};
+$("#cvopen").onclick=()=>{const d=document.createElement("div"),from=document.activeElement;d.className="cvbig";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","CV de Léa Pelletan");
+ d.innerHTML='<img src="img/cv-2026.jpg?v=6" alt="CV de Léa Pelletan"><div class="cvbar"><a class="btn" href="cv-lea-pelletan.pdf" download="CV-Lea-Pelletan.pdf">Télécharger le PDF ↓</a><button type="button" class="btn x">Fermer ✕</button></div>';
+ const key=e=>{if(e.key!=="Escape")return;e.stopImmediatePropagation();close()},close=()=>{d.remove();removeEventListener("keydown",key,true);if(from&&from.focus)from.focus({preventScroll:true})};
+ addEventListener("keydown",key,true);d.onclick=e=>{if(!e.target.closest("a"))close()};document.body.appendChild(d);d.querySelector("a").focus({preventScroll:true})};
 const closeAll=()=>{document.querySelectorAll("video").forEach(v=>v.pause());setTimeout(()=>{if(!$("#proj").classList.contains("open"))$("#pjpage").innerHTML=""},700);const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;document.querySelectorAll(".panel.open:not(.out)").forEach(p=>{p.classList.add("out");clearTimeout(p._t);p._t=setTimeout(()=>{p.classList.add("snap");p.classList.remove("open","out","top");requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove("snap")))},rm?0:720)});setNav("");if(location.hash)history.replaceState(null,"",location.pathname+location.search);if(last&&last.focus)last.focus();last=null};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
 document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();const g=a.dataset.go;if(g==="travaux"){closeAll();setMode("orbit");return}last=a;show(g==="about"?"#about":"#contact")});
