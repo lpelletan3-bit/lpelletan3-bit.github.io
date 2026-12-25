@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225171310">
+<meta name="build" content="20261225172647">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,6 +232,10 @@ body.intro .ui,body.intro .lm,body.intro .filters{opacity:0}
 #lb.mc .lb-tr img{position:static;height:100%;width:auto;max-width:none;max-height:none;opacity:.18;transform:scale(.86);transition:opacity .7s,transform .9s cubic-bezier(.7,0,.2,1);cursor:pointer}
 #lb.mc .lb-tr img.cur{opacity:1;transform:none;cursor:zoom-out}
 #lb.mc .lb-tr.enter img{opacity:0}#lb.mc .lb-tr.enter img.cur{opacity:1}#lb.mc .lb-tr.still,#lb.mc .lb-tr.still img{transition:none!important}
+#lb.mc .lb-tr{inset:0;right:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;transform:none!important;transition:none;-webkit-overflow-scrolling:touch}
+#lb.mc .lb-tr::-webkit-scrollbar{display:none}
+#lb.mc .lb-tr img{flex:none;scroll-snap-align:center;scroll-snap-stop:always}
+#lb.mc .lb-tr i{flex:none;display:block;height:1px}
 #lb .lb-pick{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:4;display:flex;gap:6px;align-items:center;background:var(--ink);color:var(--bg);border-radius:24px;padding:6px 8px 6px 16px}
 #lb .lb-pick button{min-height:30px;padding:0 12px;border-radius:16px}#lb .lb-pick button[aria-pressed=true]{background:var(--acc)}
 @media(max-width:700px){#lb .lb-st{inset:70px 16px 110px}#lb.mc .lb-st{inset:70px 0 110px}#lb.mc .lb-tr{gap:20px}#lb .lb-bot{bottom:70px;left:16px;right:16px}#lb .lb-cap{display:none}#lb .lb-top{left:16px;right:16px}#lb .lb-pick{bottom:16px}#lb.mc .lb-tr img{height:auto;width:78vw;max-height:100%;object-fit:contain}}#lb .lb-pick button{white-space:nowrap}.nxwh{position:fixed;inset:0;z-index:43;background:var(--bg);opacity:0;transition:opacity .38s;pointer-events:none}.nxfly{position:fixed;z-index:44;object-fit:cover;will-change:transform;pointer-events:none}
@@ -618,17 +622,20 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
  const fly=async(from,to,img,back)=>{const f=mk(img.currentSrc||img.src);f.className="lb-fly";const a=back?to:from,b=back?from:to;Object.assign(f.style,{left:b.x+"px",top:b.y+"px",width:b.w+"px",height:b.h+"px"});f.style.transition="none";f.style.transform=`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.w/b.w},${a.h/b.h})`;document.body.appendChild(f);f.getBoundingClientRect();f.style.transition="";f.style.transform="none";await T(760);return f};
  const pick=()=>lb.querySelectorAll(".lb-pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
  const show=async(n,d)=>{if(busy)return;busy=true;const prev=i;i=(n+list.length)%list.length;meta();const src=list[i].currentSrc||list[i].src;
-  if(mode==="c"){track.querySelectorAll("img").forEach((m,k)=>m.classList.toggle("cur",k===i));center();await T(280);busy=false;return}
+  if(mode==="c"){mark();busy=false;center(1);return}
   const nx=mk(src);nx.style.setProperty("--d",d);nx.className="in"+(d<0?" l":"");st.appendChild(nx);const old=cur;cur=nx;
   if(old){old.style.setProperty("--d",d);old.classList.add("out")}
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));nx.classList.remove("in","l");
   await T(mode==="b"?820:600);if(old)old.remove();busy=false};
- const center=()=>{const m=track.querySelectorAll("img")[i],r=st.getBoundingClientRect();if(!m)return;track.style.transform=`translateX(${r.width/2-(m.offsetLeft+m.offsetWidth/2)}px)`};
+ const mark=()=>track.querySelectorAll("img").forEach((m,k)=>m.classList.toggle("cur",k===i));
+ const center=smooth=>{if(!track)return;const ms=track.querySelectorAll("img"),m=ms[i],W=track.clientWidth;if(!m)return;const sp=track.querySelectorAll("i");sp[0].style.width=Math.max(0,(W-ms[0].offsetWidth)/2-56)+"px";sp[1].style.width=Math.max(0,(W-ms[ms.length-1].offsetWidth)/2-56)+"px";
+  track.scrollTo({left:m.offsetLeft+m.offsetWidth/2-W/2,behavior:smooth&&!reduce?"smooth":"instant"})};
  const openLB=async(imgs,k,title)=>{if(isOn)return;isOn=true;busy=true;list=imgs;i=k;lb.className="on m"+mode;lb.querySelector(".lb-ttl b").textContent=title;meta();pick();st.innerHTML="";cur=null;track=null;
   const th=list[i],src=th.currentSrc||th.src;
   if(mode==="a"){const r=th.getBoundingClientRect(),w=th.naturalWidth||r.width,h=th.naturalHeight||r.height;const to=fit(w,h);th.style.visibility="hidden";requestAnimationFrame(()=>lb.classList.add("bg"));const f=await fly({x:r.left,y:r.top,w:r.width,h:r.height},to,th);cur=mk(src);st.appendChild(cur);f.remove();th.style.visibility=""}
   else if(mode==="b"){cur=mk(src);cur.className="first";st.appendChild(cur);lb.getBoundingClientRect();lb.classList.add("bg");await T(380);cur.classList.remove("first");await T(800)}
-  else{track=document.createElement("div");track.className="lb-tr enter";list.forEach((m,k)=>{const x=mk(m.currentSrc||m.src);if(k===i)x.className="cur";x.addEventListener("click",e=>{e.stopPropagation();if(k===i)closeLB();else show(k,k>i?1:-1)});track.appendChild(x)});st.appendChild(track);lb.getBoundingClientRect();lb.classList.add("bg");track.classList.add("still");await Promise.all([...track.querySelectorAll("img")].map(m=>m.decode().catch(()=>{})));center();track.getBoundingClientRect();track.classList.remove("still");await T(60);track.classList.remove("enter");await T(700)}
+  else{track=document.createElement("div");track.className="lb-tr enter";list.forEach((m,k)=>{const x=mk(m.currentSrc||m.src);if(k===i)x.className="cur";x.addEventListener("click",e=>{e.stopPropagation();if(k===i)closeLB();else show(k,k>i?1:-1)});track.appendChild(x)});track.prepend(document.createElement("i"));track.appendChild(document.createElement("i"));st.appendChild(track);
+   let rq=0;track.addEventListener("scroll",()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const c=track.scrollLeft+track.clientWidth/2;let b=i,bd=1e9;track.querySelectorAll("img").forEach((m,k)=>{const d=Math.abs(m.offsetLeft+m.offsetWidth/2-c);if(d<bd){bd=d;b=k}});if(b!==i){i=b;meta();mark()}})},{passive:true});lb.getBoundingClientRect();lb.classList.add("bg");track.classList.add("still");await Promise.all([...track.querySelectorAll("img")].map(m=>m.decode().catch(()=>{})));center();track.getBoundingClientRect();track.classList.remove("still");await T(60);track.classList.remove("enter");await T(700)}
   busy=false;lb.querySelector(".lb-x").focus({focusVisible:false})};
  const closeLB=async()=>{if(!isOn||busy)return;busy=true;const th=list[i];
   if(mode==="a"&&cur){const r=th.getBoundingClientRect(),c=cur.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight;if(vis){th.style.visibility="hidden";cur.style.visibility="hidden";lb.classList.remove("bg");const f=await fly({x:r.left,y:r.top,w:r.width,h:r.height},{x:c.left,y:c.top,w:c.width,h:c.height},cur,true);f.remove();th.style.visibility=""}else{lb.classList.remove("bg");await T(500)}}
@@ -640,9 +647,9 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
  st.addEventListener("click",e=>{if(e.target===cur)closeLB()});
  lb.querySelectorAll(".lb-pick button").forEach(b=>b.onclick=async()=>{mode=b.dataset.m;localStorage.setItem("lbmode",mode);const k=i,l=list,t=lb.querySelector(".lb-ttl b").textContent;lb.className="";st.innerHTML="";isOn=false;busy=false;await T(50);openLB(l,k,t)});
  addEventListener("keydown",e=>{if(!isOn)return;e.stopImmediatePropagation();e.stopPropagation();if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")show(i+1,1);if(e.key==="ArrowLeft")show(i-1,-1)},true);
- let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
+ let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{if(sx==null||mode==="c")return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
  // trackpad : glisser à l'horizontale (ou molette en Défilement) change d'image, une image par geste
- let wa=0,wq=0,wt,wd=0,wl=0,ws=0;lb.addEventListener("wheel",e=>{if(!isOn)return;const hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!hz&&mode!=="c")return;e.preventDefault();
+ let wa=0,wq=0,wt,wd=0,wl=0,ws=0;lb.addEventListener("wheel",e=>{if(!isOn||mode==="c")return;const hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!hz&&mode!=="c")return;e.preventDefault();
   const now=Date.now(),v=hz?e.deltaX:e.deltaY,sg=Math.sign(v),mg=Math.abs(v);clearTimeout(wt);wt=setTimeout(()=>{wa=0;wq=0},160);
   // l'élan du geste précédent est ignoré, mais un geste dans l'autre sens ou un nouveau geste repart tout de suite
   if(now<wq){if((sg&&sg!==wd&&mg>3)||(now-ws>450&&mg>wl*3+15)){wq=0;wa=0}else{wl=mg;wq=now+160;return}}
