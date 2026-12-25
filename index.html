@@ -149,6 +149,7 @@ body.intro .ui,body.intro .lm,body.intro .filters{opacity:0}
 .up{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .cvend .cvthumb.up{transform:translateY(120px) rotate(8deg);transition-duration:1.2s}
 .up.in{opacity:1;transform:none}.cvend .cvthumb.up.in{transform:rotate(-3deg)}.cvend .cvthumb.up.in:hover{transform:rotate(0) scale(1.02);transition-duration:.3s}
+.cvp{position:relative;width:min(600px,46vw)}.cvp-cv{display:block;width:100%;aspect-ratio:4/5;max-height:88vh;touch-action:pan-y}.cvp-st{margin:6px 0 0;text-align:center;color:var(--mute);min-height:28px;display:flex;gap:14px;align-items:center;justify-content:center}.cvp-st button{color:var(--ink);min-height:28px;border-bottom:1px solid var(--acc)}.cvp-st button[hidden]{display:none}.cvend.has-print .cvthumb{display:none}
 .cvtxt .up:nth-child(3){transition-delay:.12s}.cvtxt .up:nth-child(4){transition-delay:.24s}
 .hi{position:relative;height:100vh;min-height:560px;margin:-90px calc(-1*max(5vw,24px)) 0;overflow:hidden}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -167,7 +168,7 @@ body.intro .ui,body.intro .lm,body.intro .filters{opacity:0}
 .hi[data-v=big] .hi-stage{width:min(82vh,60vw);top:58%}
 @media(max-width:700px){.hi-info div{max-width:40vw}}
 @media(max-width:700px){.hi-stage{width:62vw}}
-@media(max-width:700px){.cvend{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cvend{grid-template-columns:minmax(0,1fr)}.cvp{width:100%}}
 @media(prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}}
 @media(max-width:700px){.abtop{grid-template-columns:minmax(0,1fr)}.abtop .ph{height:auto;width:100%}.abtop .vid{height:auto;width:100%}.tools{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}.tl .k{text-align:left}}
 @media(max-width:700px){
@@ -368,6 +369,7 @@ body.pnl .nav{top:0;right:0;left:0;padding:22px 24px 10px;justify-content:flex-e
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="hello-orbit.js?v=2"></script>
+<script src="cv-print.js?v=1"></script>
 <script>
 {
 const P=[
@@ -508,7 +510,7 @@ const orbit=(()=>{
 
 // curseur lumineux
 {const bd=document.body,b=$("#cur b");let x=-99,y=-99;bd.classList.add("cc");
- addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;const t=e.target;bd.classList.toggle("ch",!!(t.closest&&t.closest("a,button,.card,.cvthumb,#orbit.hov")&&!t.closest(".tg")))},{passive:true});
+ addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;const t=e.target;bd.classList.toggle("ch",!!(t.closest&&t.closest("a,button,.card,.cvthumb,.cvp-cv.hov,#orbit.hov")&&!t.closest(".tg")))},{passive:true});
  document.addEventListener("pointerleave",()=>{x=y=-99});
  const f=()=>{b.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(f)};requestAnimationFrame(f)}
 // compétences / outils : mots qui défilent au scroll
@@ -519,6 +521,12 @@ const orbit=(()=>{
 // apparition douce du bloc CV
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{root:$("#about"),threshold:.2});document.querySelectorAll("#about .up").forEach(el=>io.observe(el));
  $("#cvopen2").onclick=()=>$("#cvopen").click()}
+// l'imprimante du CV ; sans 3D ou avec les animations réduites, la vignette du CV reste en place
+if(!reduce&&window.cvPrinter){const end=$(".cvend"),box=document.createElement("div");box.className="cvp";box.innerHTML='<p class="cvp-st"><span></span><button type="button" hidden>Réimprimer</button></p>';
+ const st=box.querySelector("span"),re=box.querySelector("button"),TXT={idle:"",print:"Impression en cours…",dry:"L'encre sèche…",done:(matchMedia("(pointer:coarse)").matches?"Touche":"Clique sur")+" la feuille pour l'agrandir"};
+ end.appendChild(box);
+ const pr=cvPrinter(box,"img/cv-print.jpg?v=1",{root:$("#about"),dark:()=>document.documentElement.classList.contains("dark"),onOpen:()=>$("#cvopen").click(),onState:s=>{st.textContent=TXT[s];re.hidden=s!=="done"}});
+ if(pr){end.classList.add("has-print");re.onclick=pr.print;(window.__th=window.__th||[]).push(pr.refresh)}else box.remove()}
 // À propos : « Hello, moi c'est Léa » tourne en spirale autour de Léa, comme les projets sur la page Travaux
 {const hi=$(".hi"),cv=window.helloOrbit?helloOrbit(hi,"img/figurine.png?v=1",()=>$("#about").classList.contains("open")):null;
  $("#hiring").remove();if(cv){hi.prepend(cv);$(".hi-stage").style.display="none"}}
