@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225175423">
+<meta name="build" content="20261225170159">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -231,7 +231,7 @@ body.intro .ui,body.intro .lm,body.intro .filters{opacity:0}
 #lb.mc .lb-tr{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;gap:56px;transition:transform .9s cubic-bezier(.7,0,.2,1);will-change:transform}
 #lb.mc .lb-tr img{position:static;height:100%;width:auto;max-width:none;max-height:none;opacity:.18;transform:scale(.86);transition:opacity .7s,transform .9s cubic-bezier(.7,0,.2,1);cursor:pointer}
 #lb.mc .lb-tr img.cur{opacity:1;transform:none;cursor:zoom-out}
-#lb.mc .lb-tr.enter img{transform:translateX(30vw) scale(.86);opacity:0}
+#lb.mc .lb-tr.enter img{opacity:0}#lb.mc .lb-tr.enter img.cur{opacity:1}#lb.mc .lb-tr.still,#lb.mc .lb-tr.still img{transition:none!important}
 #lb .lb-pick{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:4;display:flex;gap:6px;align-items:center;background:var(--ink);color:var(--bg);border-radius:24px;padding:6px 8px 6px 16px}
 #lb .lb-pick button{min-height:30px;padding:0 12px;border-radius:16px}#lb .lb-pick button[aria-pressed=true]{background:var(--acc)}
 @media(max-width:700px){#lb .lb-st{inset:70px 16px 110px}#lb.mc .lb-st{inset:70px 0 110px}#lb.mc .lb-tr{gap:20px}#lb .lb-bot{bottom:70px;left:16px;right:16px}#lb .lb-cap{display:none}#lb .lb-top{left:16px;right:16px}#lb .lb-pick{bottom:16px}#lb.mc .lb-tr img{height:auto;width:78vw;max-height:100%;object-fit:contain}}#lb .lb-pick button{white-space:nowrap}.nxwh{position:fixed;inset:0;z-index:43;background:var(--bg);opacity:0;transition:opacity .38s;pointer-events:none}.nxfly{position:fixed;z-index:44;object-fit:cover;will-change:transform;pointer-events:none}
@@ -628,7 +628,7 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
   const th=list[i],src=th.currentSrc||th.src;
   if(mode==="a"){const r=th.getBoundingClientRect(),w=th.naturalWidth||r.width,h=th.naturalHeight||r.height;const to=fit(w,h);th.style.visibility="hidden";requestAnimationFrame(()=>lb.classList.add("bg"));const f=await fly({x:r.left,y:r.top,w:r.width,h:r.height},to,th);cur=mk(src);st.appendChild(cur);f.remove();th.style.visibility=""}
   else if(mode==="b"){cur=mk(src);cur.className="first";st.appendChild(cur);lb.getBoundingClientRect();lb.classList.add("bg");await T(380);cur.classList.remove("first");await T(800)}
-  else{track=document.createElement("div");track.className="lb-tr enter";list.forEach((m,k)=>{const x=mk(m.currentSrc||m.src);if(k===i)x.className="cur";x.addEventListener("click",e=>{e.stopPropagation();if(k===i)closeLB();else show(k,k>i?1:-1)});track.appendChild(x)});st.appendChild(track);lb.getBoundingClientRect();lb.classList.add("bg");await Promise.all([...track.querySelectorAll("img")].map(m=>m.decode().catch(()=>{})));center();await T(60);track.querySelectorAll("img").forEach((m,k)=>{m.style.transitionDelay=(Math.abs(k-i)*70)+"ms"});track.classList.remove("enter");await T(1000);track.querySelectorAll("img").forEach(m=>m.style.transitionDelay="")}
+  else{track=document.createElement("div");track.className="lb-tr enter";list.forEach((m,k)=>{const x=mk(m.currentSrc||m.src);if(k===i)x.className="cur";x.addEventListener("click",e=>{e.stopPropagation();if(k===i)closeLB();else show(k,k>i?1:-1)});track.appendChild(x)});st.appendChild(track);lb.getBoundingClientRect();lb.classList.add("bg");track.classList.add("still");await Promise.all([...track.querySelectorAll("img")].map(m=>m.decode().catch(()=>{})));center();track.getBoundingClientRect();track.classList.remove("still");await T(60);track.classList.remove("enter");await T(700)}
   busy=false;lb.querySelector(".lb-x").focus({focusVisible:false})};
  const closeLB=async()=>{if(!isOn||busy)return;busy=true;const th=list[i];
   if(mode==="a"&&cur){const r=th.getBoundingClientRect(),c=cur.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight;if(vis){th.style.visibility="hidden";cur.style.visibility="hidden";lb.classList.remove("bg");const f=await fly({x:r.left,y:r.top,w:r.width,h:r.height},{x:c.left,y:c.top,w:c.width,h:c.height},cur,true);f.remove();th.style.visibility=""}else{lb.classList.remove("bg");await T(500)}}
