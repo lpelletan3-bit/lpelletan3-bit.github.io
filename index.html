@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225170159">
+<meta name="build" content="20261225170826">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@ html.dark{--bg:#16110d;--ink:#f3ebe1;--mute:#9b8e80;--paper:#f3ebe1;--line:#2c24
 html.dark body{background:radial-gradient(ellipse 38% 46% at 50% 64%,rgba(255,166,84,.17),rgba(255,140,60,.06) 55%,transparent 80%),radial-gradient(ellipse 90% 80% at 50% 60%,transparent 55%,rgba(0,0,0,.35)),var(--bg)}
 html,body,.panel,#hero{transition:background-color .5s,color .5s}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+html,body{overscroll-behavior-x:none;margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
 body{font:500 11px/1.4 Futura,"Futura PT",Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 a,button{color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
 button:focus-visible,a:focus-visible,.card:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
@@ -618,7 +618,7 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
  const fly=async(from,to,img,back)=>{const f=mk(img.currentSrc||img.src);f.className="lb-fly";const a=back?to:from,b=back?from:to;Object.assign(f.style,{left:b.x+"px",top:b.y+"px",width:b.w+"px",height:b.h+"px"});f.style.transition="none";f.style.transform=`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.w/b.w},${a.h/b.h})`;document.body.appendChild(f);f.getBoundingClientRect();f.style.transition="";f.style.transform="none";await T(760);return f};
  const pick=()=>lb.querySelectorAll(".lb-pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
  const show=async(n,d)=>{if(busy)return;busy=true;const prev=i;i=(n+list.length)%list.length;meta();const src=list[i].currentSrc||list[i].src;
-  if(mode==="c"){track.querySelectorAll("img").forEach((m,k)=>m.classList.toggle("cur",k===i));center();await T(900);busy=false;return}
+  if(mode==="c"){track.querySelectorAll("img").forEach((m,k)=>m.classList.toggle("cur",k===i));center();await T(280);busy=false;return}
   const nx=mk(src);nx.style.setProperty("--d",d);nx.className="in"+(d<0?" l":"");st.appendChild(nx);const old=cur;cur=nx;
   if(old){old.style.setProperty("--d",d);old.classList.add("out")}
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));nx.classList.remove("in","l");
@@ -642,9 +642,11 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
  addEventListener("keydown",e=>{if(!isOn)return;e.stopImmediatePropagation();e.stopPropagation();if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")show(i+1,1);if(e.key==="ArrowLeft")show(i-1,-1)},true);
  let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
  // trackpad : glisser à l'horizontale (ou molette en Défilement) change d'image, une image par geste
- let wa=0,wq=0,wt;lb.addEventListener("wheel",e=>{if(!isOn)return;const hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!hz&&mode!=="c")return;e.preventDefault();
-  const now=Date.now();clearTimeout(wt);wt=setTimeout(()=>{wa=0},180);if(now<wq){wq=now+180;return}
-  wa+=hz?e.deltaX:e.deltaY;if(Math.abs(wa)>40&&!busy){const k=wa>0?1:-1;wa=0;wq=now+180;show(i+k,k)}},{passive:false});
+ let wa=0,wq=0,wt,wd=0,wl=0;lb.addEventListener("wheel",e=>{if(!isOn)return;const hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!hz&&mode!=="c")return;e.preventDefault();
+  const now=Date.now(),v=hz?e.deltaX:e.deltaY,sg=Math.sign(v),mg=Math.abs(v);clearTimeout(wt);wt=setTimeout(()=>{wa=0;wq=0},160);
+  // l'élan du geste précédent est ignoré, mais un geste dans l'autre sens ou un nouveau geste repart tout de suite
+  if(now<wq){if((sg&&sg!==wd)||mg>wl*1.4+4){wq=0;wa=0}else{wl=mg;wq=now+160;return}}
+  wl=mg;wa+=v;if(Math.abs(wa)>40&&!busy){const k=wa>0?1:-1;wa=0;wd=k;wq=now+160;show(i+k,k)}},{passive:false});
  addEventListener("resize",()=>{if(isOn&&mode==="c")center()});
  $("#pjpage").addEventListener("click",e=>{const m=e.target.closest("img");if(!m||m.closest(".pj-next"))return;const imgs=[...$("#pjpage").querySelectorAll("img")].filter(x=>!x.closest(".pj-next"));const k=imgs.indexOf(m);if(k<0)return;e.preventDefault();e.stopPropagation();openLB(imgs,k,$("#pjmt").textContent)})}
 // fin de projet : continuer à scroller ouvre le projet suivant (zoom vers le projet suivant)
