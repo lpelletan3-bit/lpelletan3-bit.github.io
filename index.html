@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225174607">
+<meta name="build" content="20261225174856">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,7 +149,7 @@ body.intro .ui,body.intro .lm,body.intro .filters{opacity:0}
 .up{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .cvend .cvthumb.up{transform:translateY(120px) rotate(8deg);transition-duration:1.2s}
 .up.in{opacity:1;transform:none}.cvend .cvthumb.up.in{transform:rotate(-3deg)}.cvend .cvthumb.up.in:hover{transform:rotate(0) scale(1.02);transition-duration:.3s}
-.cvp{position:relative;width:min(600px,46vw)}.cvp-cv{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;max-height:88vh;touch-action:pan-y}.cvp-cv canvas{position:absolute;pointer-events:none}.cvp-st{margin:6px 0 0;text-align:center;color:var(--mute);min-height:28px;display:flex;gap:14px;align-items:center;justify-content:center}.cvp-st button{color:var(--ink);min-height:28px;border-bottom:1px solid var(--acc)}.cvp-st button[hidden]{display:none}.cvend.has-print .cvthumb{display:none}
+.cvp{position:relative;width:min(600px,46vw)}.cvp-cv{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;max-height:88vh;touch-action:pan-y}.cvp-cv canvas{position:absolute;pointer-events:none}.cvend.has-print .cvthumb{display:none}
 .cvtxt .up:nth-child(3){transition-delay:.12s}.cvtxt .up:nth-child(4){transition-delay:.24s}
 .hi{position:relative;height:100vh;min-height:560px;margin:-90px calc(-1*max(5vw,24px)) 0;overflow:hidden}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -369,7 +369,7 @@ body.pnl .nav{top:0;right:0;left:0;padding:22px 24px 10px;justify-content:flex-e
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="hello-orbit.js?v=2"></script>
-<script src="cv-print.js?v=5"></script>
+<script src="cv-print.js?v=6"></script>
 <script>
 {
 const P=[
@@ -522,11 +522,9 @@ const orbit=(()=>{
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{root:$("#about"),threshold:.2});document.querySelectorAll("#about .up").forEach(el=>io.observe(el));
  $("#cvopen2").onclick=()=>$("#cvopen").click()}
 // l'imprimante du CV ; sans 3D ou avec les animations réduites, la vignette du CV reste en place
-if(!reduce&&window.cvPrinter){const end=$(".cvend"),box=document.createElement("div");box.className="cvp";box.innerHTML='<p class="cvp-st"><span></span><button type="button" hidden>Réimprimer</button></p>';
- const st=box.querySelector("span"),re=box.querySelector("button"),TXT={idle:"",print:"Impression en cours…",hot:"Ça commence à chauffer…",jam:"Bourrage papier !",over:"Euh… ça sent le brûlé",dry:"L'encre sèche…",boom:"Oups.",dead:"Trop de CV, elle n'a pas tenu",fix:"Réparation…",done:(matchMedia("(pointer:coarse)").matches?"Touche":"Clique sur")+" la feuille pour l'agrandir",warm:"Elle fume un peu, non ?",bent:"Un dernier pour la route ?"},GO={done:"Réimprimer",warm:"Réimprimer",bent:"Réimprimer",dead:"Réparer"};
- end.appendChild(box);
- const pr=cvPrinter(box,"img/cv-print.jpg?v=1",{root:$("#about"),dark:()=>document.documentElement.classList.contains("dark"),onOpen:()=>$("#cvopen").click(),onState:s=>{st.textContent=TXT[s];re.hidden=!GO[s];if(GO[s])re.textContent=GO[s]}});
- if(pr){end.classList.add("has-print");re.onclick=pr.print;(window.__th=window.__th||[]).push(pr.refresh)}else box.remove()}
+if(!reduce&&window.cvPrinter){const end=$(".cvend"),box=document.createElement("div");box.className="cvp";end.appendChild(box);
+ const pr=cvPrinter(box,"img/cv-print.jpg?v=1",{root:$("#about"),dark:()=>document.documentElement.classList.contains("dark"),onOpen:()=>$("#cvopen").click()});
+ if(pr){end.classList.add("has-print");(window.__th=window.__th||[]).push(pr.refresh)}else box.remove()}
 // À propos : « Hello, moi c'est Léa » tourne en spirale autour de Léa, comme les projets sur la page Travaux
 {const hi=$(".hi"),cv=window.helloOrbit?helloOrbit(hi,"img/figurine.png?v=1",()=>$("#about").classList.contains("open")):null;
  $("#hiring").remove();if(cv){hi.prepend(cv);$(".hi-stage").style.display="none"}}

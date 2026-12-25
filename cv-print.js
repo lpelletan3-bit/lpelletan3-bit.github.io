@@ -104,7 +104,7 @@ window.cvPrinter=(host,src,opt={})=>{
  const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)};
  let n=0,t=-1,eject=0,boom=-1,fix=0,heat=0,tilt=0,emit=0,spew=0,wide=false;
  let ready=false,want=false,first=true,hovS=0,hot=null,px=0,py=0,rx=0,ry=0,press=0,state="";
- const say=s=>{if(s===state)return;state=s;opt.onState&&opt.onState(s)};
+ const say=s=>{if(s===state)return;state=stage.dataset.state=s};
  const start=()=>{n++;t=0;feed=FEEDS[n];rel=n===LAST?WARM+feed*.66:WARM+feed+HOLD;END=rel+Math.max(FALL,.3+DEV);spew=0;U.burn.value=0};
  const cold=blue.color.clone(),burning=lin("#ff3a22");
  const running=()=>t>=0&&t<(n===LAST?rel:WARM+feed)&&boom<0&&!eject;
