@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225170826">
+<meta name="build" content="20261225171310">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léa Pelletan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -642,11 +642,11 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault
  addEventListener("keydown",e=>{if(!isOn)return;e.stopImmediatePropagation();e.stopPropagation();if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")show(i+1,1);if(e.key==="ArrowLeft")show(i-1,-1)},true);
  let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
  // trackpad : glisser à l'horizontale (ou molette en Défilement) change d'image, une image par geste
- let wa=0,wq=0,wt,wd=0,wl=0;lb.addEventListener("wheel",e=>{if(!isOn)return;const hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!hz&&mode!=="c")return;e.preventDefault();
+ let wa=0,wq=0,wt,wd=0,wl=0,ws=0;lb.addEventListener("wheel",e=>{if(!isOn)return;const hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!hz&&mode!=="c")return;e.preventDefault();
   const now=Date.now(),v=hz?e.deltaX:e.deltaY,sg=Math.sign(v),mg=Math.abs(v);clearTimeout(wt);wt=setTimeout(()=>{wa=0;wq=0},160);
   // l'élan du geste précédent est ignoré, mais un geste dans l'autre sens ou un nouveau geste repart tout de suite
-  if(now<wq){if((sg&&sg!==wd)||mg>wl*1.4+4){wq=0;wa=0}else{wl=mg;wq=now+160;return}}
-  wl=mg;wa+=v;if(Math.abs(wa)>40&&!busy){const k=wa>0?1:-1;wa=0;wd=k;wq=now+160;show(i+k,k)}},{passive:false});
+  if(now<wq){if((sg&&sg!==wd&&mg>3)||(now-ws>450&&mg>wl*3+15)){wq=0;wa=0}else{wl=mg;wq=now+160;return}}
+  wl=mg;wa+=v;if(Math.abs(wa)>40&&!busy){const k=wa>0?1:-1;wa=0;wd=k;ws=now;wq=now+160;show(i+k,k)}},{passive:false});
  addEventListener("resize",()=>{if(isOn&&mode==="c")center()});
  $("#pjpage").addEventListener("click",e=>{const m=e.target.closest("img");if(!m||m.closest(".pj-next"))return;const imgs=[...$("#pjpage").querySelectorAll("img")].filter(x=>!x.closest(".pj-next"));const k=imgs.indexOf(m);if(k<0)return;e.preventDefault();e.stopPropagation();openLB(imgs,k,$("#pjmt").textContent)})}
 // fin de projet : continuer à scroller ouvre le projet suivant (zoom vers le projet suivant)
