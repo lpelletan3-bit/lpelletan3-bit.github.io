@@ -82,10 +82,10 @@ window.cvPrinter=(host,src,opt={})=>{
  const puffT=dot(192,g=>{for(let k=0;k<70;k++){const a=k*2.4,q=Math.sqrt(k/70)*58,x=96+Math.cos(a)*q,y=96+Math.sin(a)*q*.9,w=rnd(17,30)*(1-q/150),v=Math.round(205-(y-96)*.75+rnd(-14,14)),l=g.createRadialGradient(x-w*.2,y-w*.3,0,x,y,w);l.addColorStop(0,`rgba(${v},${v},${v},.8)`);l.addColorStop(.55,`rgba(${v-14},${v-14},${v-14},.5)`);l.addColorStop(1,`rgba(${v-30},${v-30},${v-30},0)`);g.fillStyle=l;g.beginPath();g.arc(x,y,w,0,7);g.fill()}}),softT=dot(128,g=>blob(g,64,64,64,1)),dropT=dot(64,g=>{g.fillStyle="#fff";g.beginPath();g.arc(32,32,29,0,7);g.fill()});
  const sprite=(map,o)=>{const m=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthWrite:false,depthTest:false,...o}));m.visible=false;m.renderOrder=6;rig.add(m);return m};
  const puffs=Array.from({length:80},()=>({m:sprite(puffT),l:0,max:0})),drops=Array.from({length:34},(_,k)=>({m:sprite(dropT,{color:lin(k%3?"#4b5bff":"#121214")}),l:0,max:0}));
- const flash=sprite(softT,{color:0xffffff}),halo=sprite(softT,{color:lin("#6f7cff")}),soot=sprite(softT,{color:lin("#14121a"),depthTest:true});soot.renderOrder=-2;soot.position.set(0,PY,-.48);soot.scale.set(3.7,1.9,1);flash.renderOrder=halo.renderOrder=8;
- let pi=0,di=0;const inks=[lin("#121214"),lin("#4b5bff")],hotC=lin("#ffb347");
+ const flash=sprite(softT,{color:0xffffff}),halo=sprite(softT,{color:lin("#6f7cff")}),soot=sprite(softT,{color:lin("#14121a")});soot.renderOrder=-2;soot.position.set(0,PY,-.48);soot.scale.set(3.7,1.9,1);flash.renderOrder=halo.renderOrder=8;
+ let pi=0,di=0;
  const puff=(x,y,z,vx,vy,size,max,tone,op)=>{const p=puffs[pi++%puffs.length];Object.assign(p,{l:max,max,vx,vy,size,op,vr:rnd(-.35,.35)});p.m.position.set(x,y,z);p.m.material.rotation=rnd(-.5,.5);p.m.material.color.copy(lin(tone));p.m.visible=true};
- const spill=(x,y,vx,vy,size,tone)=>{const p=drops[di++%drops.length];p.m.material.color.copy(tone||inks[di%3?1:0]);Object.assign(p,{l:1.5,max:1.5,vx,vy,size});p.m.position.set(x,y,.5);p.m.visible=true};
+ const spill=(x,y,vx,vy,size)=>{const p=drops[di++%drops.length];Object.assign(p,{l:1.5,max:1.5,vx,vy,size});p.m.position.set(x,y,.5);p.m.visible=true};
  const loose=Array.from({length:7},()=>{const u=uni({map:U.map,dim:U.dim,free:{value:1},dev:{value:1}}),m=paper(u);m.visible=false;m.renderOrder=4;rig.add(m);return{m,u,l:0}});let li=0;
  const throwSheet=(x,y,vx,vy,burn)=>{const p=loose[li++%loose.length];Object.assign(p,{l:1.9,vx,vy,vz:rnd(.2,1),w:[rnd(-3,3),rnd(-3,3),rnd(-2.4,2.4)]});p.u.burn.value=burn;p.m.position.set(x,y,.95);p.m.rotation.set(rnd(-.3,.3),0,rnd(-.4,.4));p.m.scale.setScalar(.72);p.m.visible=true};
  // les morceaux : la façade découpée en éclats irréguliers
@@ -95,48 +95,11 @@ window.cvPrinter=(host,src,opt={})=>{
   for(let a=0;a<NX;a++)for(let b=0;b<NY;b++){const q=[gp[a][b],gp[a+1][b],gp[a+1][b+1],gp[a][b+1]],cx=q.reduce((u,v)=>u+v.x,0)/4,cy=q.reduce((u,v)=>u+v.y,0)/4,g=new T.ExtrudeGeometry(new T.Shape(q.map(v=>new T.Vector2(v.x-cx,v.y-cy))),{depth:.34,bevelEnabled:false});g.translate(0,0,-.17);add(new T.Mesh(g,[blue,inside]),cx,PY+cy,.2)}
   add(new T.Mesh(btn.geometry,white),PW/2-.34,PY,.42);
   for(const x of[-.6,.6])add(rbox(1.1,.05,.26,.02,dark,.01),x,PY-PH/2,.05)}
- // l'épave : la même coque, brûlée et éventrée, qui pend par un seul boulon
- const wreck=new T.Group(),carc=new T.Group(),PX=-PW/2+.34;wreck.position.set(PX,PY+.1,0);carc.position.set(-PX,-.1,0);wreck.add(carc);wreck.visible=false;rig.add(wreck);
- {const m=blue.clone();m.side=T.DoubleSide;m.onBeforeCompile=q=>{
-   q.vertexShader=q.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vP;").replace("#include <begin_vertex>","#include <begin_vertex>\nvP=position;");
-   q.fragmentShader=q.fragmentShader.replace("#include <common>",`#include <common>
-    varying vec3 vP;float hs(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5);}
-    float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}`)
-   .replace("#include <color_fragment>",`#include <color_fragment>
-    vec2 w=vP.xy;float rag=(ns(w*7.)-.5)*.34+(ns(w*21.)-.5)*.14;
-    float hole=min(length((w-vec2(.42,.05))/vec2(1.,.42))-.6,length((w-vec2(1.3,.24))/vec2(1.,.8))-.24)+rag;
-    if(hole<0.&&vP.z>-.24)discard;
-    float crack=1.-smoothstep(.0,.028,abs(ns(w*4.3+3.)-.5));crack*=1.-smoothstep(.3,.95,hole);
-    float char_=max(1.-smoothstep(.0,.62,hole+(ns(w*5.)-.5)*.3),crack);char_=max(char_,.25*ns(w*9.));
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.008,.007,.01),char_);if(!gl_FrontFacing)diffuseColor.rgb=vec3(.012);`)
-   .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.95,char_);")
-   .replace("#include <lights_physical_fragment>","#include <lights_physical_fragment>\nmaterial.clearcoat*=1.-char_;")};
-  carc.add(rbox(PW,PH,.76,.24,m,.15));
-  const steel=new T.MeshStandardMaterial({color:lin("#a9adba"),roughness:.35,metalness:.85}),brass=new T.MeshStandardMaterial({color:lin("#c99a4a"),roughness:.4,metalness:.8});
-  const gear=(q,teeth,mat,x,y,z)=>{const pts=[];for(let k=0;k<teeth*4;k++){const a=k/(teeth*4)*Math.PI*2,e=k%4<2?q:q*.8;pts.push(new T.Vector2(Math.cos(a)*e,Math.sin(a)*e))}const sh=new T.Shape(pts);sh.holes.push(new T.Path().absarc(0,0,q*.28,0,Math.PI*2,true));const g=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:false}),mat);g.position.set(x,y,z);carc.add(g)};
-  gear(.19,12,steel,.16,.02,.02);gear(.13,9,brass,.45,.1,.08);gear(.1,8,steel,.66,-.04,.12);
-  const rod=new T.Mesh(new T.CylinderGeometry(.045,.045,1.5,20),steel);rod.rotation.z=Math.PI/2-.12;rod.position.set(.55,-.12,-.05);carc.add(rod);
-  const back=rbox(PW-.3,PH-.12,.1,.1,dark,.02);back.position.z=-.22;carc.add(back);
-  const lip=rbox(1.1,.05,.26,.02,dark,.01);lip.position.set(-.62,-PH/2-.008,.02);carc.add(lip);
-  // un ressort qui a sauté
-  const sp=[];for(let k=0;k<=90;k++){const a=k/90*Math.PI*14;sp.push(new T.Vector3(.86+Math.cos(a)*.055+k*.0022,.12+k*.0052,.16+Math.sin(a)*.055))}carc.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(sp),240,.009,6),steel));
-  const bolt=new T.Mesh(new T.CylinderGeometry(.06,.06,.06,6),steel);bolt.rotation.x=Math.PI/2;bolt.position.set(PX,.1,.4);carc.add(bolt)}
- // les fils qui pendent, avec un point d'étincelle au bout
- const wires=[["#e5322d",.3,.62,.1],["#f2f2f5",.52,.36,-.08],["#17171f",.72,.74,.16]].map(([c,x,l,k])=>{const g=new T.Group();g.position.set(x,-.1,.2);
-  const cu=new T.CatmullRomCurve3([[0,0,0],[k*.6,-l*.3,.12],[-k*.5,-l*.7,.16],[k,-l,.13]].map(v=>new T.Vector3(...v)));g.add(new T.Mesh(new T.TubeGeometry(cu,40,.017,8),new T.MeshStandardMaterial({color:lin(c),roughness:.5})));
-  const tip=new T.Mesh(new T.CylinderGeometry(.007,.007,.07,6),new T.MeshStandardMaterial({color:lin("#d98a4a"),metalness:.8,roughness:.3}));tip.position.set(k,-l-.03,.13);g.add(tip);carc.add(g);return{g,tip}});
- const zap=sprite(softT,{color:lin("#cfd8ff"),blending:T.AdditiveBlending}),zapC=sprite(softT,{color:0xffffff});zap.renderOrder=7;zapC.renderOrder=8;let zapT=0,zapN=.6;
- // la pancarte scotchée
- const sign=new T.Mesh(new T.PlaneGeometry(1.12,.5),new T.MeshBasicMaterial({transparent:true}));sign.position.set(-.62,-.17,.47);sign.visible=false;carc.add(sign);
- const drawSign=()=>{const c=document.createElement("canvas");c.width=896;c.height=400;const g=c.getContext("2d");g.fillStyle="#fffdf4";g.fillRect(8,40,880,352);g.strokeStyle="#e5322d";g.lineWidth=14;g.strokeRect(34,66,828,300);g.fillStyle="#e5322d";g.textAlign="center";g.textBaseline="middle";g.font='700 128px Futura,"Futura PT",Jost,sans-serif';g.fillText("HORS",448,152,760);g.fillText("SERVICE",448,284,760);
-  g.fillStyle="rgba(214,206,176,.85)";g.save();g.translate(448,40);g.rotate(-.04);g.fillRect(-110,-34,220,68);g.restore();const x=new T.CanvasTexture(c);x.encoding=T.sRGBEncoding;x.anisotropy=8;sign.material.map=x;sign.material.needsUpdate=true};
- (document.fonts?document.fonts.load("700 128px Jost").catch(()=>{}):Promise.resolve()).then(()=>{drawSign();wake()});
- // l'encre projetée sur le mur, avec ses coulures
- const splatT=[0,1,2].map(()=>dot(160,g=>{g.fillStyle="#fff";const o=(x,y,q)=>{g.beginPath();g.arc(x,y,q,0,7);g.fill()};o(80,80,34);for(let k=0;k<11;k++){const a=rnd(0,6.28),l=rnd(26,42);o(80+Math.cos(a)*l*.8,80+Math.sin(a)*l*.8,rnd(6,15))}for(let k=0;k<9;k++){const a=rnd(0,6.28),l=rnd(52,72);o(80+Math.cos(a)*l,80+Math.sin(a)*l,rnd(1.5,5))}}));
- const stains=Array.from({length:15},(_,k)=>{const a=k*2.4,c=lin(k%3?"#4b5bff":"#17171f"),q=rnd(.13,.36),m=sprite(splatT[k%3],{color:c,depthTest:true});m.renderOrder=-2;m.position.set(Math.cos(a)*rnd(.9,1.65),PY-.1+Math.sin(a)*rnd(.3,.62),-.47);const d=sprite(dropT,{color:c,depthTest:true});d.renderOrder=-2;return{m,d,q,run:k%2?rnd(.15,.42):.01}});
+ // ce qui reste au mur
+ const mount=rbox(1.3,.16,.07,.05,dark,.015);mount.position.set(0,PY,-.42);mount.rotation.z=-.07;mount.visible=false;rig.add(mount);
 
  // chronologie, en secondes : chauffe, impression, détachement, révélation de la photo
- const WARM=.7,HOLD=.25,FALL=1.9,DEV=2.6,FEEDS=[3.6,3.6,2.9,2.8,3.3,3.6],HEAT=[0,0,0,.4,.75,1],TILT=[0,0,0,0,-.12,-.17],LAST=5,LIFE=26; // LIFE : durée pendant laquelle l'épave fume et crépite encore
+ const WARM=.7,HOLD=.25,FALL=1.9,DEV=2.6,FEEDS=[3.6,3.6,2.9,2.8,3.3,3.6],HEAT=[0,0,0,.4,.75,1],TILT=[0,0,0,0,-.12,-.17],LAST=5;
  let feed=FEEDS[1],rel=WARM+feed+HOLD,END=rel+Math.max(FALL,.3+DEV);
  const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)};
  let n=0,t=-1,eject=0,boom=-1,fix=0,heat=0,tilt=0,emit=0,spew=0,wide=false;
@@ -145,17 +108,17 @@ window.cvPrinter=(host,src,opt={})=>{
  const start=()=>{n++;t=0;feed=FEEDS[n];rel=n===LAST?WARM+feed*.66:WARM+feed+HOLD;END=rel+Math.max(FALL,.3+DEV);spew=0;U.burn.value=0};
  const cold=blue.color.clone(),burning=lin("#ff3a22");
  const running=()=>t>=0&&t<(n===LAST?rel:WARM+feed)&&boom<0&&!eject;
- const explode=()=>{boom=0;U.burn.value=1;pr.visible=false;wreck.visible=true;zapN=.9;shards.forEach(o=>{o.m.position.copy(o.h);o.m.rotation.set(0,0,0);o.m.scale.setScalar(1);o.m.visible=true});
+ const explode=()=>{boom=0;U.burn.value=1;pr.visible=false;mount.visible=true;shards.forEach(o=>{o.m.position.copy(o.h);o.m.rotation.set(0,0,0);o.m.scale.setScalar(1);o.m.visible=true});
   for(let k=0;k<44;k++){const a=rnd(0,6.28),q=rnd(.4,2.6);puff(rnd(-1.2,1.2),PY+rnd(-.2,.2),rnd(.3,.9),Math.cos(a)*q*1.5,Math.sin(a)*q+.5,rnd(.9,1.9),rnd(1.3,2.9),k%4?(k%2?"#c9c9d4":"#8e8e9c"):"#a9b0ff",.85)}
   for(let k=0;k<34;k++){const a=rnd(-.4,3.54);spill(rnd(-1,1),PY,Math.cos(a)*rnd(1.5,5),Math.sin(a)*rnd(1.5,5),rnd(.03,.12))}
   for(let k=0;k<5;k++)throwSheet(rnd(-.8,.8),PY,(k-2)*rnd(.9,1.5),rnd(1.2,3.4),1)};
- const repaired=()=>{boom=-1;fix=0;n=0;heat=tilt=0;pr.visible=true;wreck.visible=sign.visible=zap.visible=zapC.visible=false;stains.forEach(o=>o.m.visible=o.d.visible=false);soot.visible=false;shards.forEach(o=>o.m.visible=false);press=0;eject=.001};
+ const repaired=()=>{boom=-1;fix=0;n=0;heat=tilt=0;pr.visible=true;mount.visible=false;soot.visible=false;shards.forEach(o=>o.m.visible=false);press=0;eject=.001};
  // fait vivre fumée, encre, feuilles perdues et morceaux ; dit s'il reste quelque chose en mouvement
  const step=dt=>{const run=running(),f=cl((t-WARM)/feed);
   const goal=run?HEAT[n]*ss(t/(WARM+feed*.45)):0;heat+=(goal-heat)*(1-Math.exp(-dt*(run?4:1.1)));if(!run&&heat<.03)heat=0;
   const tg=boom>=0?tilt:n>=4?TILT[n-1]+(TILT[n]-TILT[n-1])*(t<rel||eject?ss(f*1.4):1):0;tilt+=(tg-tilt)*(1-Math.exp(-dt*7));
-  const ember=boom>=0&&!fix?cl((LIFE-boom)/5)*.42:0,tone=opt.dark&&opt.dark()?"#b9b2bd":"#d2d2dc";
-  emit+=dt*(heat*20+ember*16);while(emit>1){emit--;const x=ember?rnd(-.1,1):rnd(-PW/2+.2,PW/2-.2);puff(x,PY+(boom>=0?-.05:Math.random()<.7?.2:-.25),.45,rnd(-.2,.2)+x*.1,rnd(.5,1.1),rnd(.35,.65)+heat*.5,rnd(1.1,2),heat>.85||ember?"#8f8f9b":tone,.4+heat*.4)}
+  const ember=boom>=0&&!fix?Math.max(0,.5-boom*.16):0,tone=opt.dark&&opt.dark()?"#b9b2bd":"#d2d2dc";
+  emit+=dt*(heat*20+ember*16);while(emit>1){emit--;const x=rnd(-PW/2+.2,PW/2-.2);puff(x,PY+(Math.random()<.7||boom>=0?.2:-.25),.45,rnd(-.2,.2)+x*.1,rnd(.5,1.1),rnd(.35,.65)+heat*.5,rnd(1.1,2),heat>.85?"#9b9ba8":tone,.4+heat*.4)}
   // elle recrache des feuilles n'importe comment
   if(run&&n>=4&&f>.12){spew-=dt;if(spew<0){spew=n===4?.62:.4;const d=Math.random()<.5?-1:1;throwSheet(d*.4,SLOT-.3,d*rnd(1.6,3),rnd(-.4,1.8),0);for(let k=0;k<3;k++)spill(rnd(-1,1),SLOT,rnd(-2,2),rnd(-.5,2),rnd(.02,.06))}}
   let live=false;
@@ -166,15 +129,7 @@ window.cvPrinter=(host,src,opt={})=>{
    shards.forEach((o,k)=>{const m=o.m;if(fix){const q=1-ss((fix-k*.02)/.75),s=q*2.2;m.visible=true;m.position.set(o.h.x+o.v[0]*.45*s,o.h.y-o.v[1]*.35*s,o.h.z+o.v[2]*.3*s);m.rotation.set(o.w[0]*.3*q,o.w[1]*.3*q,o.w[2]*.3*q);m.scale.setScalar(ss(fix/.25));return}
     m.position.set(o.h.x+o.v[0]*b,o.h.y+o.v[1]*b-3.6*b*b,o.h.z+o.v[2]*b*.7);m.rotation.set(o.w[0]*b,o.w[1]*b,o.w[2]*b);m.scale.setScalar(1-ss((b-1)/.5));m.visible=b<1.5});
    const g=(m,d,a,z,o)=>{const q=b/d;m.visible=q<1&&!fix;m.position.set(0,PY,1);m.scale.set(a+(z-a)*Math.sqrt(cl(q)),(a+(z-a)*Math.sqrt(cl(q)))*.75,1);m.material.opacity=o*(1-ss(q))};g(flash,.38,2,5.5,1);g(halo,.6,3,8,.7);
-   // l'épave se décroche d'un côté, puis lâche encore d'un cran ; la pancarte arrive ensuite
-   const sw=(x,k,w)=>x>0?1-Math.exp(-x*k)*Math.cos(x*w):0,up=fix?1-ss(fix/.7):1;wreck.rotation.z=-(.1*sw(b-.1,2.2,8)+.11*sw(b-1.7,2.6,9))*up;wreck.visible=!(fix>1);
-   wires.forEach((o,k)=>o.g.rotation.z=-wreck.rotation.z+Math.sin(b*(2.6+k*.5)+k)*.16*Math.exp(-b*.22));
-   const g2=ss((b-2.5)/.22);sign.visible=b>2.5&&!(fix>.3);sign.scale.setScalar(1.7-.7*g2);sign.material.opacity=g2*(1-ss(fix/.3));sign.rotation.z=.13+.1*Math.exp(-(b-2.6)*3)*Math.cos((b-2.6)*12);
-   stains.forEach(o=>{const v=o.q*ss((b-.06)/.12),L=o.run*(1-Math.exp(-Math.max(0,b-.3)*.7)),a=fix?1-ss(fix/.7):1;o.m.visible=o.d.visible=b>.06;o.m.scale.set(v,v,1);o.d.scale.set(v*.14,L+.001,1);o.d.position.set(o.m.position.x,o.m.position.y-L/2,-.47);o.m.material.opacity=o.d.material.opacity=a});
-   // court-circuit au bout des fils
-   zapT-=dt;zapN-=dt;if(zapN<0&&!fix&&b<LIFE-3){zapN=Math.random()<.4?.12:rnd(.5,1.9);zapT=.09;const o=wires[Math.floor(rnd(0,3))].tip,v=new T.Vector3();o.updateWorldMatrix(true,false);o.getWorldPosition(v);rig.worldToLocal(v);zap.position.copy(v);zapC.position.copy(v);zap.scale.setScalar(rnd(.5,.95));zapC.scale.setScalar(.16);for(let k=0;k<6;k++)spill(v.x,v.y,rnd(-1.6,1.6),rnd(-.4,2),rnd(.014,.032),hotC)}
-   zap.visible=zapC.visible=zapT>0&&!fix;
-   soot.visible=true;soot.material.opacity=(opt.dark&&opt.dark()?.75:.55)*ss(b/.2)*(fix?1-ss(fix/.8):1);if(fix>1.15)repaired();else if(fix||b<LIFE)live=true}
+   soot.visible=true;soot.material.opacity=(opt.dark&&opt.dark()?.6:.34)*ss(b/.2)*(fix?1-ss(fix/.8):1);if(fix>1.15)repaired();else if(fix||b<3.4)live=true}
   return live||heat>0||emit<0||Math.abs(tg-tilt)>.001};
  const pose=now=>{
   const f=cl((t-WARM)/feed),lines=26,x=f*lines,i=Math.floor(x),adv=(i+ss((x-i)*1.7))/lines; // avance ligne par ligne
@@ -193,10 +148,10 @@ window.cvPrinter=(host,src,opt={})=>{
   sheet.position.set(sx,y+hovS*.03,hovS*.12+e*.2);sheet.rotation.z=rot*(1-hovS*.75);
   // l'ombre ne couvre que la partie visible
   const vis=free>0?H:out,b=shF.material.uniforms.b.value;b.set(W/2-.02,vis/2);const o=(H-vis)/2;shF.position.set(sx+Math.sin(rot)*o+.1+hovS*.05,sheet.position.y-o-.12-hovS*.05,-.45);shF.rotation.z=sheet.rotation.z;
-  const so=opt.dark&&opt.dark()?.5:.2;shF.material.uniforms.o.value=so*U.op.value;shP.material.uniforms.o.value=so*1.1;{const a=boom>=0?wreck.rotation.z:tilt;shP.rotation.z=a;shP.position.y=PY-.34+(boom>=0?Math.sin(a)*-PX:0)}U.dim.value=opt.dark&&opt.dark()?.93:1;
+  const so=opt.dark&&opt.dark()?.5:.2;shF.material.uniforms.o.value=so*U.op.value;shP.material.uniforms.o.value=boom>=0?so*1.1*ss((fix-.5)/.6):so*1.1;shP.rotation.z=tilt;U.dim.value=opt.dark&&opt.dark()?.93:1;
   const q=boom>=0&&!fix?Math.exp(-boom*5)*.13:0;rig.position.set(Math.sin(now*61)*q,Math.sin(now*47)*q,0);
   rig.rotation.set(-ry*.07,rx*.13,0);
-  say(t<0?"idle":fix?"fix":boom>=0?(boom<2.6?"boom":"dead"):run?["print","print","print","hot","jam","over"][n]:t<END?"dry":["done","done","done","warm","bent"][n])};
+  say(t<0?"idle":fix?"fix":boom>=0?(boom<2.4?"boom":"dead"):run?["print","print","print","hot","jam","over"][n]:t<END?"dry":["done","done","done","warm","bent"][n])};
 
  // le cadrage est celui de la scène ; quand ça tourne mal, le canvas déborde autour pour ne pas couper la fumée
  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;let L=0,R=0,A=0,B=0;
@@ -212,10 +167,10 @@ window.cvPrinter=(host,src,opt={})=>{
   const live=step(dt),w=(n>=3||boom>=0||live)&&t>=0&&(live||n>=3);if(w!==wide){wide=w;size()}
   pose(now);ren.render(scene,cam);
   if(dt===0||live||eject>0||(t>=0&&t<END)||again||press>.004||Math.abs(px-rx)+Math.abs(py-ry)>.002||Math.abs((hot==="sheet"?1:0)-hovS)>.004)raf=requestAnimationFrame(loop)};
- const print=()=>{if(fix||eject>0)return;if(boom>=0){if(boom>2.6){fix=.001;wake()}return}if(t>=0&&t<rel+.5)return;again=true;if(t<0)start();else eject=.001;wake()};
+ const print=()=>{if(fix||eject>0)return;if(boom>=0){if(boom>2.4){fix=.001;wake()}return}if(t>=0&&t<rel+.5)return;again=true;if(t<0)start();else eject=.001;wake()};
 
  const ray=new T.Raycaster(),hit=e=>{const at=b=>({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2}),m=at(stage.getBoundingClientRect());ray.setFromCamera(at(cv.getBoundingClientRect()),cam);
-  if(ray.intersectObject(pr,true).length||(boom>=0&&ray.intersectObject(wreck,true).length))return["printer",m];return[t>=rel+.5&&!eject&&ray.intersectObject(sheet).length?"sheet":null,m]};
+  if(ray.intersectObject(pr,true).length)return["printer",m];return[t>=rel+.5&&!eject&&ray.intersectObject(sheet).length?"sheet":null,m]};
  stage.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const[h,m]=hit(e);hot=h;px=m.x;py=m.y;stage.classList.toggle("hov",!!h);wake()});
  stage.addEventListener("pointerleave",()=>{hot=null;px=py=0;stage.classList.remove("hov");wake()});
  stage.addEventListener("click",e=>{const[h]=hit(e);if(h==="printer")print();else if(h==="sheet"&&opt.onOpen)opt.onOpen()});
